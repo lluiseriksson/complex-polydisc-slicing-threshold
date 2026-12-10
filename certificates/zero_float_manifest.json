@@ -1,0 +1,35 @@
+{
+  "schema": "airr-exact-q-certificate-manifest-v1",
+  "c01_ast_audit": [
+    {
+      "file": "fp_iv.py",
+      "sha256": "20710540abf8314cc97a5d91b12b0610b7415f4242e972b9075e12772c481dc9",
+      "lines": 390,
+      "violations": [],
+      "ast_pure": true
+    },
+    {
+      "file": "cert_complex_polydisc.py",
+      "sha256": "3bb1431818ae1762ba731cbc08eace3c554808066854d88cf51cf23ccd25d4a4",
+      "lines": 1977,
+      "violations": [],
+      "ast_pure": true
+    },
+    {
+      "file": "verify_zero_float.py",
+      "sha256": "148ac6a648379d2b97a5dcf9d272101e00c9ef15c2dd51992c679b71d4e8652f",
+      "lines": 114,
+      "violations": [],
+      "ast_pure": true
+    }
+  ],
+  "complex_polydisc_summary": {
+    "domain_u": "[0, 1/20]",
+    "domain_p": "[20, inf]",
+    "n_slabs": 50,
+    "n_m3_slabs": 10,
+    "n_p0_brackets": 13,
+    "certificate_sha256": "6fd7df498492c149c572881aecc9e75983547e1ba0ad7d0287a7459bd73c6e16"
+  },
+  "all_verified": true
+}

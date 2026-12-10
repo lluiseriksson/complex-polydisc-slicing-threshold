@@ -1,0 +1,11 @@
+name = "ComplexPolydisc"
+version = "0.1.0"
+defaultTargets = ["ComplexPolydisc", "AuditAxioms"]
+
+[[lean_lib]]
+name = "ComplexPolydisc"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]

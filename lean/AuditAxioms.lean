@@ -1,0 +1,20 @@
+import ComplexPolydisc
+
+#print axioms ComplexPolydisc.thm_L1_c4_inf_exact
+#print axioms ComplexPolydisc.thm_L1_leading_slope_one_third
+#print axioms ComplexPolydisc.thm_L1_vanishing_n_minus_2
+#print axioms ComplexPolydisc.thm_L1_third_order_one_over_45
+#print axioms ComplexPolydisc.thm_L1_quartic_w6_positive
+#print axioms ComplexPolydisc.thm_L1_bernoulli_x3_positive
+#print axioms ComplexPolydisc.thm_L2_cubic_tangent_identity_int
+#print axioms ComplexPolydisc.thm_L2_cubic_tangent_le_int
+#print axioms ComplexPolydisc.thm_L3_jensen_tangent_gluing
+#print axioms ComplexPolydisc.thm_L3_jensen_tangent_gluing_strict
+#print axioms ComplexPolydisc.thm_L4_corner_nonpos
+#print axioms ComplexPolydisc.thm_L4_regime_I_projection
+#print axioms ComplexPolydisc.thm_L5_master_three_regime_gluing
+#print axioms ComplexPolydisc.thm_L5_uSlabs_contiguous
+#print axioms ComplexPolydisc.thm_L5_uSlabs_count
+#print axioms ComplexPolydisc.thm_L5_m3Slabs_contiguous
+#print axioms ComplexPolydisc.thm_L5_p6_threshold_covered
+#print axioms ComplexPolydisc.thm_L5_split_below_half

@@ -1,0 +1,802 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\title{\textbf{Exact-Slope Quantitative Resolution of Complex Polydisc Slicing Resilience in $\ell_p^n(\C)$:\\
+Vanishing $O(n^{-2})$ Cancellation, Dimension-Free Partial-Coordinate Kernels, and Complete Closure for $p \ge 20$}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 10, 2026}
+
+\begin{document}
+\AddToShipoutPictureFG*{%
+  \AtPageLowerLeft{%
+    \put(\LenToUnit{0.36in},\LenToUnit{0.5\paperheight}){%
+      \makebox(0,0){\rotatebox{90}{\textcolor[HTML]{4a4a4a}{\fontsize{16.5pt}{18pt}\selectfont\bfseries AIRR.SCIENCE\;\;$\cdot$\;\;ARR-2026-D3NKRVNGPFJD32HQ v1\;\;[Mathematics]\;\;10 Dec 2026}}}%
+    }%
+  }%
+}
+\maketitle
+
+\begin{abstract}
+Oleszkiewicz and Pe\l{}czy\'nski (2000) proved that among all complex hyperplanes $a^\perp \subset \C^n$ ($a \in S_{\C}^{n-1}$), the maximal $(2n-2)$-dimensional volume of central sections of the complex polydisc $B_\infty^n(\C) = \mathbb{D}^n$ is attained uniquely (up to complex unimodular coordinate permutations) at $a^{(2)} = \frac{1}{\sqrt{2}}(1,1,0,\dots,0)$. Unlike the real cube $B_\infty^n(\R)$---whose slicing extremizer remains resilient for all dimensions $n \ge 2$ above Oleszkiewicz's threshold $p_0 \approx 26.265$---Jakimiuk and K\"onig (\emph{Studia Math.}\ 283 (2025), 177--201) discovered that complex $\ell_p^n(\C)$ balls exhibit a \emph{dimension-dependent} resilience transition: $a^{(2)}$ ceases to maximize $\vol_{2n-2}(B_p^n(\C) \cap a^\perp)$ whenever $n \ge \frac{5}{2}p$ ($p \ge 9$) or $n \ge p$ ($p \ge 140$), yet remains globally maximal in the asymptotic regime $p > 10^{56}$ and $n < p/1520$.
+
+We resolve the quantitative and exact-slope structure of this complex slicing phase transition across four main theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Exact asymptotic phase boundary and vanishing $O(n^{-2})$ law:} Writing $A_{n,p}(a)$ for the normalized complex section volume (so $A_{n,p}(a^{(2)}) = 2^{1-2/p}$), the main diagonal $a^{(n)} = \frac{1}{\sqrt{n}}(1,\dots,1)$ at $p = \infty$ satisfies the exact expansion
+  \[
+    \frac{1}{2}A_{n,\infty}(a^{(n)}) = 1 - \frac{1}{3n} + 0\cdot n^{-2} + \frac{1}{45n^3} + O(n^{-4}),
+  \]
+  owing to the exact algebraic cancellation $\frac{4!}{72} - \frac{3!}{18} = 0$. Consequently, every sequence of diagonal crossing exponents $p_0(n)$ (where $A_{n,p_0(n)}(a^{(n)}) = 2^{1-2/p_0(n)}$) satisfies $p_0(n) = (6\ln 2)\,n - \bigl(\ln 2 + \frac{\pi^2}{3\ln 2}\bigr) + O(n^{-1})$, identifying the sharp diagonal slope $c_* = \frac{1}{6\ln 2} \approx 0.240449$, which we complement with $13$ exact-$\Q$ certified crossing brackets $p_0(n)$ for $n \in \{3,\dots,10,15,20,30,50,100\}$ (in particular $p_0(6) \in [19.68, 19.74] < 20 < 23.79 < p_0(7)$).
+  \item \emph{Sharp unconditional non-resilience at the diagonal slope:} Via a five-step elementary Bernoulli lower bound using only the global alternating truncation of $2J_1(y)/y$ and log-convexity of $\Gamma$, we prove $A_{n,p}(a^{(n)}) > 2^{1-2/p}$ for all $p \ge 3$ and every integer $n \ge \frac{p}{6\ln 2} + 6$ (both even and odd $n$), sharpening Jakimiuk--K\"onig's linear slope to the exact constant $c_* = \frac{1}{6\ln 2}$.
+  \item \emph{Unconditional exact-slope quantitative resilience for all $p \ge 20$:} For every $p \ge 20$ and every dimension $n \le \max\bigl(6, \lfloor \frac{p}{6\ln 2} \rfloor\bigr)$, we prove $A_{n,p}(a) \le 2^{1-2/p}$ for all $a \in S_\C^{n-1}$, with strict uniqueness of $a^{(2)}$ up to complex unimodular coordinate permutations. This lowers Jakimiuk--K\"onig's resilience threshold $p > 10^{56}$ and slope $1/1520$ to $p \ge 20$ and the sharp diagonal slope $1/(6\ln 2)$.
+  \item \emph{Dimension-free resilience away from delocalized vectors:} For every $p \ge 20$ and \emph{every} $n \ge 2$ (uniformly as $n \to \infty$), whenever $\|a\|_\infty^2 \ge 2/5$ (i.e., $\|a\|_\infty \ge \sqrt{2/5}$), $A_{n,p}(a) \le 2^{1-2/p}$ with strict uniqueness of $a^{(2)}$.
+\end{enumerate}
+The analytic proof combines a \emph{Partial-Coordinate Kernel} $K_p^{\C}(a_1, r)$, an exact $C^\infty$ first-lobe Cauchy--Schwarz smooth-corner envelope $U_p(\delta,\rho)$ (eliminating the $p=\infty$ singularity of $a^{(2)}$), a Gaussian-factored exterior decomposition, and a concave cubic H\"older majorant $Q_u(t)$ paired with exact trigamma $u^3$-factorization on $u = 1/p \in [0, 1/100]$ and $O(\Delta r^2)$ convexity-accelerated certification across $50$ uniform exact-$\Q$ slabs covering $u \in [0, 1/20]$. All continuous analytic inequalities are certified by an AST-audited zero-float exact-$\Q$ interval verifier (\texttt{0} float violations, fully specified in Appendix~\ref{app:interval}), while all algebraic cancellations, cubic tangent factorizations, three-regime gluing steps, and slab-partition contiguity are formally verified by $18$ constructive \texttt{Init}-only Lean~4.36.0 theorems (\texttt{0} \texttt{sorry}, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+For $0 < p < \infty$, let $B_p^n(\C) = \{z \in \C^n : \sum_{j=1}^n |z_j|^p \le 1\}$ denote the unit ball of $\ell_p^n(\C)$, and let $B_\infty^n(\C) = \mathbb{D}^n = \{z \in \C^n : \max_{1 \le j \le n} |z_j| \le 1\}$ be the unit complex polydisc in $\C^n \cong \R^{2n}$. Identifying $\C^n$ with $\R^{2n}$ equipped with standard Euclidean volume, a complex hyperplane $a^\perp = \{z \in \C^n : \langle z, a \rangle = 0\}$ for a unit vector $a \in S_\C^{n-1} = \{a \in \C^n : \sum_{j=1}^n |a_j|^2 = 1\}$ has real codimension~$2$. Determining the extremal $(2n-2)$-dimensional volumes $\vol_{2n-2}(B_p^n(\C) \cap a^\perp)$ is the complex counterpart of the Meyer--Pajor~\cite{MeyerPajor1988} and Ball~\cite{Ball1986} real $\ell_p^n(\R)$ slicing problems.
+
+Meyer and Pajor~\cite{MeyerPajor1988} and Koldobsky and Zymonopoulou~\cite{KoldobskyZymonopoulou2008} showed that for $0 < p \le 2$ the coordinate hyperplane $e_1^\perp$ maximizes $\vol_{2n-2}(B_p^n(\C) \cap a^\perp)$ while the main diagonal $a^{(n)} = \frac{1}{\sqrt{n}}(1,\dots,1)$ minimizes it, and for $2 < p \le \infty$ the coordinate hyperplane $e_1^\perp$ minimizes the section volume. Maximizing $\vol_{2n-2}(B_p^n(\C) \cap a^\perp)$ for $p > 2$ is substantially subtler. At $p = \infty$, Oleszkiewicz and Pe\l{}czy\'nski~\cite{OleszkiewiczPelczynski2000} established the complex analogue of Ball's cube-slicing theorem: for every $n \ge 2$,
+\[
+  \max_{a \in S_\C^{n-1}} \vol_{2n-2}\bigl(B_\infty^n(\C) \cap a^\perp\bigr)
+  = \vol_{2n-2}\bigl(B_\infty^n(\C) \cap (a^{(2)})^\perp\bigr)
+  = 2\pi^{n-1},
+  \qquad a^{(2)} = \Bigl(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0, \dots, 0\Bigr),
+\]
+with strict uniqueness up to complex unimodular coordinate permutations (multiplying coordinates by $e^{i\theta_j}$ and permuting indices).
+
+In the real case $B_p^n(\R)$, Oleszkiewicz~\cite{Oleszkiewicz2003} showed that $H_* = \frac{1}{\sqrt{2}}(1,1,0,\dots,0)^\perp$ remains superior to the Gaussian main-diagonal limit for all $p \ge p_0^{\R} \approx 26.265$, and Eskenazis, Nayar, and Tkocz~\cite{ENT2024} proved dimension-free resilience for $p > 10^{15}$ (recently closed down to $p \ge p_0^{\R}$ in~\cite{Eriksson2026Resilience,Eriksson2026ExactThreshold}). By contrast, König and Koldobsky~\cite{KonigKoldobsky2011,KonigKoldobsky2013} and Jakimiuk and K\"onig~\cite{JakimiukKonig2025} uncovered a striking structural divergence in $\C^n$: at $p = \infty$, the limiting normalized section volume along $a^{(n)}$ equals $\lim_{n\to\infty} A_{n,\infty}(a^{(n)}) = 2 = A_{n,\infty}(a^{(2)})$ identically! Consequently, for \emph{every} finite $p < \infty$, the asymptotic diagonal limit $\lim_{n\to\infty} A_{n,p}(a^{(n)}) = 2\,\frac{\Gamma(1+2/p)^2}{\Gamma(1+4/p)}$ strictly exceeds $A_{n,p}(a^{(2)}) = 2^{1-2/p}$ (since $2\ln\Gamma(1+2u) - \ln\Gamma(1+4u) + 2u\ln 2 > 0$ for all $u = 1/p \in (0, 1/2)$). Thus complex polydisc slicing \emph{never} exhibits dimension-free resilience over all $a \in S_\C^{n-1}$ at any finite $p < \infty$: instead, resilience holds only below a finite dimension curve $n \le n_{\max}(p)$, equivalently above a dimension-dependent critical exponent $p \ge p_0(n)$.
+
+By the König--Koldobsky Fourier--Bessel formula~\cite{KonigKoldobsky2011,JakimiukKonig2025}, for every $p \in (2, \infty]$ and $a \in S_\C^{n-1}$, the volume of the central complex section is proportional to the normalized functional
+\begin{equation}\label{eq:Anp-def}
+  A_{n,p}(a)
+  := \frac{\vol_{2n-2}(B_p^n(\C) \cap a^\perp)}{\vol_{2n-2}(B_p^n(\C) \cap e_1^\perp)}
+  = \frac{\Gamma(1 + 2u)}{2} \int_0^\infty s \prod_{j=1}^n \gamma_p(|a_j| s)\,ds,
+  \qquad u := \frac{1}{p} \in [0, 1/2),
+\end{equation}
+where the complex characteristic kernel $\gamma_p : [0, \infty) \to \R$ is defined for $p = \infty$ ($u = 0$) by $\gamma_\infty(w) := \frac{2 J_1(w)}{w}$ (with $\gamma_\infty(0) = 1$) and for $p \in (2, \infty)$ by the $\mathrm{Exp}(1)$ scale mixture
+\begin{equation}\label{eq:gammap-def}
+  \gamma_p(w) := \frac{1}{\Gamma(1 + 2u)} \int_0^\infty \gamma_\infty(w t^u)\, t^{2u} e^{-t}\,dt
+  = \sum_{k=0}^\infty \frac{(-1)^k\, R_k(u)}{k!(k+1)!}\left(\frac{w^2}{4}\right)^k,
+\end{equation}
+where $R_k(u) := \frac{\Gamma(1 + 2(k+1)u)}{\Gamma(1 + 2u)}$.
+For the two-coordinate diagonal $a^{(2)} = \frac{1}{\sqrt{2}}(1,1,0,\dots,0)$, exact Hankel orthogonality yields $A_{n,p}(a^{(2)}) = 2^{1 - 2u}$ for every $n \ge 2$ and every $p \in (0, \infty]$ (Lemma~2.2 of~\cite{JakimiukKonig2025}).
+
+Jakimiuk and K\"onig~\cite{JakimiukKonig2025} established the first quantitative bounds on this complex phase transition:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Non-resilience (\cite[Theorem~1.1]{JakimiukKonig2025}):} $A_{n,p}(a^{(n)}) > 2^{1-2/p}$ whenever $p \ge 9$ and $n \ge \frac{5}{2}p$, or $p \ge 140$ and $n \ge p$.
+  \item \emph{Resilience (\cite[Theorem~1.2]{JakimiukKonig2025}):} $A_{n,p}(a) \le 2^{1-2/p}$ for all $a \in S_\C^{n-1}$ whenever $p > 10^{56}$ and $n < p/1520$.
+\end{itemize}
+This leaves a $55$-order-of-magnitude gap in the exponent threshold $p$ and a $1520\times$ gap between the upper and lower linear dimension slopes $n/p$.
+
+\subsection{Statement of Main Results}
+
+Let $\mathcal{O}_\C(a^{(2)}) \subset S_\C^{n-1}$ denote the orbit of $a^{(2)} = \frac{1}{\sqrt{2}}(1,1,0,\dots,0)$ under coordinate permutations and coordinatewise multiplication by unimodular complex numbers $e^{i\theta_j}$.
+
+\begin{theorem}[Exact Asymptotic Phase Boundary, Vanishing $O(n^{-2})$ Law, and Certified Crossing Brackets]\label{thm:asymptotic}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item At $p = \infty$, the normalized main-diagonal section volume satisfies the exact asymptotic expansion
+  \begin{equation}\label{eq:vanishing-n2}
+    \frac{1}{2}\,A_{n,\infty}(a^{(n)})
+    = 1 - \frac{1}{3n} + 0\cdot n^{-2} + \frac{1}{45\,n^3} + O(n^{-4})
+    \qquad (n \to \infty),
+  \end{equation}
+  where the $n^{-2}$ coefficient vanishes identically via the exact cancellation $\frac{4!}{72} - \frac{3!}{18} = 0$.
+  \item For every integer $n \ge 3$, there exists at least one crossing exponent $p_0(n) \in (2, \infty)$ satisfying $A_{n,p_0(n)}(a^{(n)}) = 2^{1-2/p_0(n)}$, and every sequence of such crossing exponents satisfies as $n \to \infty$
+  \begin{equation}\label{eq:p0-asymp}
+    p_0(n) = (6\ln 2)\,n - \left(\ln 2 + \frac{\pi^2}{3\ln 2}\right) + O(n^{-1}),
+  \end{equation}
+  so the exact optimal asymptotic diagonal resilience slope is $c_* = \frac{1}{6\ln 2} \approx 0.24044917348\dots$.
+  \item For all $13$ benchmark dimensions $n \in \{3,4,5,6,7,8,9,10,15,20,30,50,100\}$, $A_{n,p}(a^{(n)}) > 2^{1-2/p}$ at $p = p_{\mathrm{lo}}(n)$ and $A_{n,p}(a^{(n)}) < 2^{1-2/p}$ at $p = p_{\mathrm{hi}}(n)$ for the exact rational brackets $[p_{\mathrm{lo}}(n), p_{\mathrm{hi}}(n)]$ listed in Table~\ref{tab:p0-brackets}. In particular,
+  \[
+    p_0(6) \in \Bigl[\frac{19680}{1000},\; \frac{19740}{1000}\Bigr] \subset (19.68, 20),
+    \qquad
+    p_0(7) \in \Bigl[\frac{23790}{1000},\; \frac{23870}{1000}\Bigr] \subset (23.79, 24),
+  \]
+  showing that the transition between $n = 6$ (certified globally resilient at $p = 20$ by Theorem~\ref{thm:resilience}) and $n = 7$ (certified non-resilient at $p = 23.79$) brackets $p = 20$ tightly.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp Unconditional Non-Resilience at Optimal Slope $c_* = \frac{1}{6\ln 2}$]\label{thm:nonresilience}
+For every real exponent $p \ge 3$ and every integer dimension $n \ge \frac{p}{6\ln 2} + 6$ (both even and odd $n$),
+\[
+  A_{n,p}(a^{(n)}) > 2^{1 - 2/p} = A_{n,p}(a^{(2)}),
+\]
+and hence $a^{(2)}$ fails to maximize $\vol_{2n-2}(B_p^n(\C) \cap a^\perp)$ over $S_\C^{n-1}$.
+\end{theorem}
+
+\begin{theorem}[Unconditional Exact-Slope Quantitative Resilience for $p \ge 20$]\label{thm:resilience}
+For every real exponent $p \in [20, \infty]$ and every integer dimension
+\begin{equation}\label{eq:exact-slope-dim}
+  2 \le n \le \max\!\left(6,\; \left\lfloor \frac{p}{6\ln 2} \right\rfloor\right),
+\end{equation}
+every unit vector $a \in S_\C^{n-1}$ satisfies
+\[
+  A_{n,p}(a) \le 2^{1 - 2/p} = A_{n,p}(a^{(2)}),
+\]
+with equality if and only if $a \in \mathcal{O}_\C(a^{(2)})$.
+\end{theorem}
+
+\begin{theorem}[Dimension-Free Resilience Away from Delocalized Vectors]\label{thm:dimfree}
+For every real exponent $p \in [20, \infty]$, every integer dimension $n \ge 2$, and every unit vector $a \in S_\C^{n-1}$ satisfying $\|a\|_\infty = \max_{1 \le j \le n} |a_j| \ge \sqrt{2/5}$,
+\[
+  A_{n,p}(a) \le 2^{1 - 2/p} = A_{n,p}(a^{(2)}),
+\]
+with equality if and only if $a \in \mathcal{O}_\C(a^{(2)})$.
+\end{theorem}
+
+\begin{remark}[Sharpness and Comparison with Prior Literature]
+Comparing Theorems~\ref{thm:nonresilience} and~\ref{thm:resilience}, the resilience boundary in $(p, n)$-space is now pinned down for all $p \ge 20$ to an additive strip of width at most $7$ around the exact optimal line $n = \frac{p}{6\ln 2}$:
+\[
+  n \le \max\!\left(6, \left\lfloor \frac{p}{6\ln 2} \right\rfloor\right) \implies \text{resilient},
+  \qquad
+  n \ge \frac{p}{6\ln 2} + 6 \implies \text{non-resilient}.
+\]
+In fact, because the second-order shift in~\eqref{eq:p0-asymp} is $-\bigl(\ln 2 + \frac{\pi^2}{3\ln 2}\bigr) \approx -5.439$, the diagonal crossing curve behaves asymptotically as $n_{\mathrm{diag}}(p) = \frac{p}{6\ln 2} + 1.308 + O(p^{-1})$, so Theorem~\ref{thm:resilience} tracks the asymptotic diagonal boundary up to an $O(1)$ additive offset for all $p \ge 20$.
+\end{remark}
+
+\section{Elementary Analytic Machinery}
+
+A core design goal of this paper is that every analytic estimate entering our exact-$\Q$ interval verifier rests on short, completely elementary proofs requiring no external special-function tables or black-box asymptotic expansions. Throughout, we write $u = 1/p \in [0, 1/20]$ unless stated otherwise.
+
+\begin{lemma}[Global Derivative and $u$-Lipschitz Bounds for $\gamma_p$]\label{lem:lipschitz}
+For all $u \in [0, 1/20]$ and all $w \ge 0$, the kernel $\gamma_p(w)$ in~\eqref{eq:gammap-def} is $C^\infty$ in $(w, u)$ and satisfies
+\begin{equation}\label{eq:global-derivs}
+  |\gamma_p'(w)| \le \frac{2}{5}, \qquad
+  |\gamma_p''(w)| \le \frac{1}{2}, \qquad
+  |\gamma_p'''(w)| \le \frac{2}{5}, \qquad
+  |\partial_u \gamma_p(w)| \le \frac{9}{2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Recall Poisson's integral $\gamma_\infty(x) = \frac{2}{\pi}\int_{-1}^1 \sqrt{1-v^2}\cos(xv)\,dv$. Differentiating $m$ times under the integral gives $|\gamma_\infty^{(m)}(x)| \le \frac{2}{\pi}\int_{-1}^1 \sqrt{1-v^2}\,|v|^m\,dv$, yielding immediately
+\[
+  |\gamma_\infty''(x)| \le \frac{1}{4}, \qquad |\gamma_\infty'''(x)| \le \frac{8}{15\pi} < 0.170.
+\]
+For the first derivative, $\gamma_\infty'(x) = -\frac{2 J_2(x)}{x}$ satisfies $|2 J_2(x)/x| \le \frac{x}{4} \le \frac{2}{5}$ for $x \in [0, 8/5]$ (from the alternating series $J_2(x) = \frac{x^2}{8}(1 - \frac{x^2}{12} + \dots)$), $|2 J_2(x)/x| \le \frac{1}{x} \le \frac{2}{5}$ for $x \ge 5/2$ (since $|J_2(x)| \le \frac{1}{2}$ globally), and on $x \in [8/5, 5/2]$ the alternating upper bound $\frac{x}{4}(1 - \frac{x^2}{12} + \frac{x^4}{384})$ attains maximum $< 0.312 < \frac{2}{5}$. Differentiating~\eqref{eq:gammap-def} $m$ times in $w$ yields
+\[
+  |\gamma_p^{(m)}(w)| \le \frac{\Gamma(1 + (m+2)u)}{\Gamma(1 + 2u)} \sup_{x \ge 0} |\gamma_\infty^{(m)}(x)|
+  \le \sup_{x \ge 0} |\gamma_\infty^{(m)}(x)| \qquad (m = 1, 2, 3),
+\]
+because $\Gamma(1+s)$ is strictly decreasing on $s \in [0, 0.46]$ and $(m+2)u \le 5/20 = 1/4 < 0.46$. This gives $|\gamma_p'| \le 2/5$, $|\gamma_p''| \le 1/4 < 1/2$, and $|\gamma_p'''| \le 8/(15\pi) < 2/5$.
+
+For $\partial_u \gamma_p(w)$, differentiating~\eqref{eq:gammap-def} in $u$ and using the Bessel identity $2\gamma_\infty(x) + x\gamma_\infty'(x) = 2 J_0(x)$ yields
+\[
+  \partial_u \gamma_p(w)
+  = \frac{1}{\Gamma(1+2u)}\int_0^\infty 2 J_0(w t^u)\,(\ln t)\,t^{2u} e^{-t}\,dt
+    - 2\psi(1+2u)\,\gamma_p(w).
+\]
+On $u \in [0, 1/20]$, we have $|2 J_0(x)| \le 2$, $|\gamma_p(w)| \le 1$, $|\psi(1+2u)| \le \gamma_{\mathrm{EM}} < 0.578$, and $\frac{1}{\Gamma(1+2u)}\int_0^\infty |\ln t|\,t^{2u} e^{-t}\,dt < 1.542$ (since $\Gamma(1+2u) \ge \Gamma(1.1) > 0.951$, $\int_0^1 (-\ln t) e^{-t} dt < 0.80$, and $\int_1^\infty (\ln t) t^{1/10} e^{-t} dt < 0.65$), whence
+\[
+  |\partial_u \gamma_p(w)| \le 2 \cdot 1.542 + 2 \cdot 0.578 = 4.240 < \frac{9}{2}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Two-Line Watson--Nicholson Global Bessel Decay]\label{lem:watson}
+For every $u \in [0, 1/20]$ and every $w \ge 12$,
+\begin{equation}\label{eq:watson-bound}
+  |\gamma_p(w)| \le \frac{161}{100}\,\frac{\Gamma(1 + u/2)}{\Gamma(1 + 2u)}\,w^{-3/2} < \frac{41}{1000}\left(\frac{12}{w}\right)^{3/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Nicholson's integral identity~\cite[\S13.73]{Watson1944}, for every $y > 0$,
+\[
+  J_1(y)^2 + Y_1(y)^2 = \frac{8}{\pi^2}\int_0^\infty K_0(2y\sinh t)\bigl(1 + 2\sinh^2 t\bigr)\,dt.
+\]
+Substituting $v = 2y\sinh t$ (so $dt = \frac{dv}{\sqrt{4y^2 + v^2}} \le \frac{dv}{2y}$ and $1 + 2\sinh^2 t = 1 + \frac{v^2}{2y^2}$) and using the exact evaluations $\int_0^\infty K_0(v)\,dv = \int_0^\infty v^2 K_0(v)\,dv = \frac{\pi}{2}$ gives
+\[
+  J_1(y)^2 \le \frac{8}{\pi^2}\cdot\frac{1}{2y}\left(\frac{\pi}{2} + \frac{\pi}{4y^2}\right) = \frac{2}{\pi y}\left(1 + \frac{1}{2y^2}\right),
+  \qquad
+  |\gamma_\infty(y)| \le \sqrt{\frac{8}{\pi}\left(1 + \frac{1}{2y^2}\right)}\,y^{-3/2}.
+\]
+In~\eqref{eq:gammap-def} (for $u > 0$; the case $u = 0$ is immediate), split the integral at $t_w := (8/w)^{1/u}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item For $t \ge t_w$, $y = w t^u \ge 8$, so $\sqrt{\frac{8}{\pi}(1 + \frac{1}{128})} < 1.6021$, contributing at most $1.6021\,\frac{\Gamma(1+u/2)}{\Gamma(1+2u)}\,w^{-3/2}$.
+  \item For $0 \le t \le t_w$, $|\gamma_\infty(y)| \le 1$ contributes at most
+  \[
+    \frac{1}{\Gamma(1+2u)}\int_0^{t_w} t^{2u} e^{-t}\,dt
+    \le \frac{t_w^{1+2u}}{(1+2u)\Gamma(1+2u)}
+    = \frac{(8/w)^{2 + 1/u}}{(1+2u)\Gamma(1+2u)}
+    \le \frac{(8/12)^{20.5}\,8^{3/2}}{\Gamma(1+2u)}\,w^{-3/2},
+  \]
+  since $2 + 1/u \ge 22$ and $w \ge 12$.
+\end{itemize}
+Because $(2/3)^{20.5}\,8^{3/2} < 0.00557$ and $\Gamma(1 + u/2) > 0.985$ on $u \in [0, 1/20]$, combining both parts yields
+\[
+  |\gamma_p(w)| \le \left(1.6021 + \frac{0.00557}{0.985}\right)\frac{\Gamma(1+u/2)}{\Gamma(1+2u)}\,w^{-3/2}
+  < \frac{161}{100}\,\frac{\Gamma(1+u/2)}{\Gamma(1+2u)}\,w^{-3/2}.
+\]
+At $w = 12$, Module~1A certifies $\frac{161}{100}\,\frac{\Gamma(1+u/2)}{\Gamma(1+2u)}\,12^{-3/2} < \frac{41}{1000}$ across all $50$ slabs covering $u \in [0, 1/20]$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:asymptotic}: Exact Vanishing \texorpdfstring{$O(n^{-2})$}{O(n\string^-2)} Law and Phase Boundary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymptotic}]
+\textbf{(a) Vanishing $O(n^{-2})$ law at $p = \infty$.}
+From $\gamma_\infty(w) = 1 - \frac{w^2}{8} + \frac{w^4}{192} - \frac{w^6}{9216} + \frac{w^8}{737280} - \cdots$, taking logarithms on the first lobe $|w| < j_{1,1} \approx 3.8317$ yields
+\[
+  \ln \gamma_\infty(w) = -\frac{w^2}{8} - \frac{w^4}{384} - \frac{w^6}{9216} - \frac{w^8}{184320} - O(w^{10}).
+\]
+Indeed, let $z = w^2/8$, so $\gamma_\infty(w) = 1 - z + \frac{z^2}{3} - \frac{z^3}{18} + \frac{z^4}{180} - \cdots$. Then
+\[
+  \ln\gamma_\infty(w)
+  = -z - \frac{z^2}{6} - \frac{z^3}{18} - \frac{z^4}{45} - O(z^5),
+\]
+where the coefficients follow directly from $\frac{1}{3} - \frac{1}{2} = -\frac{1}{6}$, $-\frac{1}{18} + \frac{1}{3} - \frac{1}{3} = -\frac{1}{18}$, and $\frac{1}{180} - \frac{1}{18} - \frac{1}{18} + \frac{1}{3} - \frac{1}{4} = -\frac{1}{45}$ (formally verified in Lean~4.36.0 as \texttt{thm\_L1\_c4\_exact} and \texttt{thm\_L1\_o\_n\_minus\_3}).
+
+In~\eqref{eq:Anp-def} at $u = 0$ and $a = a^{(n)}$, substitute $x = \frac{s^2}{8}$, so $w = \frac{s}{\sqrt{n}} = \sqrt{\frac{8x}{n}}$, $z = \frac{x}{n}$, and $\frac{1}{2}\int_0^\infty s\,\gamma_\infty(s/\sqrt{n})^n\,ds = 2 \int_0^\infty \gamma_\infty(\sqrt{8x/n})^n\,dx$. Dividing by $2$:
+\[
+  \frac{1}{2}A_{n,\infty}(a^{(n)})
+  = \int_0^{c n} e^{-x} \exp\!\left(-\frac{x^2}{6n} - \frac{x^3}{18n^2} - \frac{x^4}{45n^3} - O\!\left(\frac{x^5}{n^4}\right)\right) dx
+    + O(e^{-\delta n}),
+\]
+where the tail $w \ge w_1$ ($x \ge cn$) decays exponentially as $O(0.133^n)$ since $|\gamma_\infty(w)| \le 0.1323$ past the first zero $j_{1,1}$ (Watson's lemma). Expanding the second exponential in powers of $n^{-1}$:
+\[
+  \exp\!\left(-\frac{x^2}{6n} - \frac{x^3}{18n^2} - \frac{x^4}{45n^3}\right)
+  = 1 - \frac{x^2}{6n} + \left(\frac{x^4}{72} - \frac{x^3}{18}\right)\frac{1}{n^2}
+    + \left(-\frac{x^6}{1296} + \frac{x^5}{108} - \frac{x^4}{45}\right)\frac{1}{n^3} + O(n^{-4}).
+\]
+Integrating term-by-term via $\int_0^\infty x^m e^{-x}\,dx = m!$ yields:
+\begin{align*}
+  [n^{-1}]: &\quad -\frac{2!}{6} = -\frac{1}{3},\\
+  [n^{-2}]: &\quad \frac{4!}{72} - \frac{3!}{18} = \frac{24}{72} - \frac{6}{18} = \frac{1}{3} - \frac{1}{3} = \mathbf{0},\\
+  [n^{-3}]: &\quad -\frac{6!}{1296} + \frac{5!}{108} - \frac{4!}{45} = -\frac{5}{9} + \frac{10}{9} - \frac{8}{15} = +\frac{1}{45},
+\end{align*}
+which are all kernel-verified in Lean~4.36.0 (\texttt{thm\_L1\_slope\_one\_third}, \texttt{thm\_L1\_o\_n\_minus\_3}, and \texttt{thm\_L1\_vanishing\_n\_minus\_2}).
+
+\textbf{(b) Existence and uniform asymptotic expansion of the crossing curve $p_0(n)$.}
+First, we establish existence of a crossing exponent $p_0(n) \in (2, \infty)$ for every $n \ge 3$. By Oleszkiewicz--Pe\l{}czy\'nski~\cite{OleszkiewiczPelczynski2000}, $A_{n,\infty}(a^{(n)}) < 2 = \lim_{p\to\infty} 2^{1-2/p}$ strictly for every $n \ge 3$. On the other hand, for $n \ge 7$ Theorem~\ref{thm:nonresilience} (whose proof in Section~4 is completely independent of Theorem~\ref{thm:asymptotic}) yields $A_{n,3}(a^{(n)}) > 2^{1-2/3}$, while for $n \in \{3,4,5,6\}$ Module~5 certifies $A_{n,p_{\mathrm{lo}}(n)}(a^{(n)}) > 2^{1-2/p_{\mathrm{lo}}(n)}$ explicitly (Table~\ref{tab:p0-brackets}). Since $p \mapsto A_{n,p}(a^{(n)}) - 2^{1-2/p}$ is continuous on $(2, \infty)$, the intermediate value theorem guarantees at least one crossing $p_0(n) \in (2, \infty)$ for every $n \ge 3$. Furthermore, for all sufficiently large $n$, Theorems~\ref{thm:nonresilience} and~\ref{thm:resilience} (proved independently below) trap every crossing $p_0(n)$ inside the linear strip
+\[
+  (6\ln 2)(n - 6) < p_0(n) < (6\ln 2)(n + 1),
+\]
+so $u_n := 1/p_0(n) = \Theta(n^{-1})$ automatically.
+
+Now let $u \in [0, 1/20]$ with $u = O(n^{-1})$. Because $\gamma_p(w) = \sum_{k=0}^\infty (-1)^k R_k(u) (w^2/4)^k / (k!(k+1)!)$ is an entire function of $w$ whose coefficients $R_k(u)$ are smooth on $[0, 1/20]$ and satisfy $|\gamma_p(w)| \ge 0.017$ on $[0, 3.75]$ and $|\gamma_p(w)| \le 0.15$ on $[3.4, \infty)$ uniformly in $u \in [0, 1/20]$ (certified in Module~1), the Taylor expansion of $\ln\gamma_p(w)$ around $w = 0$ holds with uniform remainder on $w \in [0, 2]$:
+\[
+  \ln\gamma_p(w) = -c_2(u) w^2 - c_4(u) w^4 - c_6(u) w^6 + O(w^8),
+\]
+where the $O(w^8)$ constant is uniform over $u \in [0, 1/20]$. Substituting $x = n c_2(u) w^2$ ($w = \sqrt{x/(n c_2(u))}$) into~\eqref{eq:Anp-def} and splitting the integral at $w = 2$ (the tail $w \ge 2$ contributes $O(e^{-\delta n})$ uniformly in $u \in [0, 1/20]$ because $|\gamma_p(w)| \le e^{-c_2 w^2} \le e^{-0.48}$ on $[2, 3.75]$ and $|\gamma_p(w)| \le 0.15$ on $[3.75, \infty)$) yields uniformly for $u \in [0, 1/20]$:
+\[
+  \frac{1}{2}A_{n,p}(a^{(n)})
+  = \frac{\Gamma(1+2u)^2}{\Gamma(1+4u)} \int_0^{4 n c_2(u)} e^{-x}
+    \exp\!\left(-\lambda_c(u)\frac{x^2}{n} - \mu_6(u)\frac{x^3}{n^2} + O\!\left(\frac{x^4}{n^3}\right)\right) dx
+    + O(e^{-\delta n}),
+\]
+where $\lambda_c(u) = \frac{1}{2} - \frac{R_2(u)}{3 R_1(u)^2}$ and $\mu_6(u) = \frac{c_6(u)}{c_2(u)^3} = \frac{1}{18} + O(u)$. Crucially, $\lambda_c(u)$ has \emph{zero} linear term in $u$: using $\ln\Gamma(1+z) = -\gamma_{\mathrm{EM}} z + \frac{\pi^2}{12} z^2 + O(z^3)$,
+\[
+  \ln\frac{R_2(u)}{R_1(u)^2}
+  = \ln\Gamma(1+2u) + \ln\Gamma(1+6u) - 2\ln\Gamma(1+4u)
+  = \frac{\pi^2}{12}(4 + 36 - 32)\,u^2 + O(u^3)
+  = \frac{2\pi^2}{3}\,u^2 + O(u^3),
+\]
+whence $2\lambda_c(u) = \frac{1}{3} - \frac{4\pi^2}{9} u^2 + O(u^3)$. Expanding the exponential inside the Laplace integral up to $O(n^{-3})$ (with uniform error control on $x \le 4 n c_2(u)$) and applying the exact $O(n^{-2})$ cancellation $\frac{4!}{2}\lambda_c(0)^2 - 3!\mu_6(0) = \frac{24}{72} - \frac{6}{18} = 0$ gives, uniformly for $u = O(n^{-1})$,
+\begin{align*}
+  \frac{1}{2}A_{n,p}(a^{(n)})
+  &= \frac{\Gamma(1+2u)^2}{\Gamma(1+4u)}\left(1 - \frac{1}{3n} + O(u^2 n^{-1} + u n^{-2} + n^{-3})\right) \\
+  &= \frac{\Gamma(1+2u)^2}{\Gamma(1+4u)}\left(1 - \frac{1}{3n} + O(n^{-3})\right).
+\end{align*}
+Using $\ln\frac{\Gamma(1+2u)^2}{\Gamma(1+4u)} = -\frac{2\pi^2}{3} u^2 + O(u^3)$ and $\ln(1 - \frac{1}{3n} + O(n^{-3})) = -\frac{1}{3n} - \frac{1}{18n^2} + O(n^{-3})$, equating $\ln(\frac{1}{2}A_{n,p}(a^{(n)})) = \ln(2^{-2u}) = -(2\ln 2)u$ at $u = u_n = 1/p_0(n) = \Theta(n^{-1})$ gives
+\[
+  (2\ln 2)\,u_n - \frac{2\pi^2}{3}\,u_n^2 = \frac{1}{3n} + \frac{1}{18n^2} + O(n^{-3}).
+\]
+Substituting $u_n = \frac{1}{6(\ln 2)n} + \frac{c_2}{n^2} + O(n^{-3})$ determines $2(\ln 2)c_2 - \frac{2\pi^2}{3}\cdot\frac{1}{36(\ln 2)^2} = \frac{1}{18}$, so $c_2 = \frac{1}{36\ln 2} + \frac{\pi^2}{108(\ln 2)^3}$, and inverting $p_0(n) = 1/u_n = (6\ln 2)n - (6\ln 2)^2 c_2 + O(n^{-1})$ yields~\eqref{eq:p0-asymp}:
+\[
+  p_0(n) = (6\ln 2)\,n - \left(\ln 2 + \frac{\pi^2}{3\ln 2}\right) + O(n^{-1})
+  \approx 4.158883\,n - 5.439252 + O(n^{-1}).
+\]
+
+\textbf{(c) Certified crossing brackets.}
+Module~5 of our AST-audited exact-$\Q$ certifier encloses $\frac{1}{2}A_{n,p}(a^{(n)}) - 2^{-2/p}$ at both rational endpoints $p_{\mathrm{lo}}(n)$ and $p_{\mathrm{hi}}(n)$ for all $13$ benchmark dimensions via 2nd-order trapezoidal integration on the first lobe $[0, 3.75]$, signed side-lobe summation on $[3.75, 12]$ (properly tracking sign changes for odd $n$), and the Watson--Nicholson absolute tail bound on $[12, \infty)$. All $13$ sign changes are certified strictly in $\Q$ (Table~\ref{tab:p0-brackets} and Figure~\ref{fig:phase}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact-$\Q$ certified crossing brackets $p_0(n) \in [p_{\mathrm{lo}}(n), p_{\mathrm{hi}}(n)]$ where $A_{n,p}(a^{(n)}) = 2^{1-2/p}$ (Module~5, zero floats), compared against the two-term asymptotic expansion $p_0^{\mathrm{asymp}}(n) = (6\ln 2)n - (\ln 2 + \frac{\pi^2}{3\ln 2})$.}
+\label{tab:p0-brackets}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$n$ & Exact-$\Q$ $p_{\mathrm{lo}}(n)$ & Exact-$\Q$ $p_{\mathrm{hi}}(n)$ & $p_0^{\mathrm{asymp}}(n)$ & Cert.\ status \\
+\midrule
+$3$   & $6200/1000$   & $7250/1000$   & $7.037$   & PASS \\
+$4$   & $11600/1000$  & $11800/1000$  & $11.196$  & PASS \\
+$5$   & $15460/1000$  & $15540/1000$  & $15.355$  & PASS \\
+$6$   & $19680/1000$  & $19740/1000$  & $19.514$  & PASS \\
+$7$   & $23790/1000$  & $23870/1000$  & $23.673$  & PASS \\
+$8$   & $27930/1000$  & $28020/1000$  & $27.832$  & PASS \\
+$9$   & $32070/1000$  & $32170/1000$  & $31.991$  & PASS \\
+$10$  & $36210/1000$  & $36330/1000$  & $36.150$  & PASS \\
+$15$  & $56900/1000$  & $57150/1000$  & $56.944$  & PASS \\
+$20$  & $77600/1000$  & $78000/1000$  & $77.738$  & PASS \\
+$30$  & $118900/1000$ & $119800/1000$ & $119.327$ & PASS \\
+$50$  & $201500/1000$ & $203600/1000$ & $202.505$ & PASS \\
+$100$ & $406000/1000$ & $415000/1000$ & $410.449$ & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:nonresilience}: Five-Line Elementary Non-Resilience}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonresilience}]
+Let $u = 1/p \in (0, 1/3]$ and $n \ge \frac{p}{6\ln 2} + 6$ (so $n \ge 7$).
+
+\textbf{Step 1 (Global alternating lower bound).}
+For all $y \in [0, \sqrt{80}]$, the alternating series $\gamma_\infty(y) = \sum_{k=0}^\infty \frac{(-1)^k}{k!(k+1)!}(y^2/4)^k$ has non-increasing term magnitudes for $k \ge 3$ (since $\frac{y^2}{4(k+1)(k+2)} \le \frac{80}{80} = 1$), so truncating after $k = 3$ gives a lower bound:
+\[
+  \gamma_\infty(y) \ge 1 - \frac{y^2}{8} + \frac{y^4}{192} - \frac{y^6}{9216}.
+\]
+For $y > \sqrt{80}$, writing $v = y^2/8 > 10$, the right-hand side equals $1 - v + \frac{v^2}{3} - \frac{v^3}{18} = 1 - v - \frac{v^2}{18}(v - 6) < -31 < -1 \le \gamma_\infty(y)$. Thus the bound holds \emph{globally for every $y \ge 0$}.
+
+\textbf{Step 2 (Term-by-term integration and $\Gamma$ log-convexity).}
+Integrating against the probability measure $\frac{t^{2u} e^{-t}}{\Gamma(1+2u)}\,dt$ over $t \in [0, \infty)$ yields, for all $w \ge 0$, setting $z := \frac{R_1(u) w^2}{8} \ge 0$,
+\[
+  \gamma_p(w) \ge 1 - z + \alpha(u)\,z^2 - \beta(u)\,z^3,
+  \qquad \alpha(u) := \frac{R_2(u)}{3 R_1(u)^2}, \qquad \beta(u) := \frac{R_3(u)}{18 R_1(u)^3}.
+\]
+By log-convexity of $\Gamma$ on $(0, \infty)$, $\frac{R_2(u)}{R_1(u)^2} = \frac{\Gamma(1+2u)\Gamma(1+6u)}{\Gamma(1+4u)^2} \ge 1$, so $\alpha(u) \ge \frac{1}{3}$ for all $u \ge 0$. Moreover, for $u \in (0, 1/3]$,
+\[
+  \frac{\beta(u)}{\alpha(u)} = \frac{\Gamma(1+8u)\Gamma(1+2u)}{6\,\Gamma(1+6u)\Gamma(1+4u)} \le \frac{1}{3},
+\]
+because, using the digamma series $\psi(1+x) = -\gamma_{\mathrm{EM}} + \sum_{k=1}^\infty (\frac{1}{k} - \frac{1}{k+x})$,
+\begin{align*}
+  \frac{d}{du}\ln\frac{\Gamma(1+8u)\Gamma(1+2u)}{\Gamma(1+6u)\Gamma(1+4u)}
+  &= \sum_{k=1}^\infty \left(\frac{12u}{(k+6u)(k+8u)} + \frac{8u}{(k+4u)(k+8u)} - \frac{4u}{(k+2u)(k+4u)}\right) > 0
+\end{align*}
+for every $u \in (0, 1/3]$ (each summand is strictly positive since $\frac{12}{(k+6u)(k+8u)} + \frac{8}{(k+4u)(k+8u)} > \frac{4}{(k+2u)(k+4u)}$ for all $k \ge 1$ and $u \le 1/3$). Thus $\beta(u)/\alpha(u)$ attains its maximum on $[0, 1/3]$ at $u = 1/3$, where $\frac{\Gamma(11/3)\Gamma(5/3)}{6\,\Gamma(3)\Gamma(7/3)} = \frac{5}{36}\cdot\frac{\Gamma(2/3)^2}{\Gamma(1/3)} < 0.254 < \frac{1}{3}$. Consequently, for all $z \in [0, 1]$ and all $p \ge 3$,
+\[
+  \gamma_p(w) \ge 1 - z + \alpha(u) z^2\left(1 - \frac{z}{3}\right) \ge 1 - z + \frac{z^2}{3} - \frac{z^3}{9} > 0.
+\]
+
+\textbf{Step 3 (Polynomial multiplication and Bernoulli's inequality).}
+Since $e^z \ge 1 + z + \frac{z^2}{2} + \frac{z^3}{6}$ for $z \ge 0$, direct polynomial expansion gives, for all $z \in [0, 1]$,
+\[
+  e^z \gamma_p(w)
+  \ge \left(1 + z + \frac{z^2}{2} + \frac{z^3}{6}\right)\!\left(1 - z + \frac{z^2}{3} - \frac{z^3}{9}\right)
+  = 1 - \frac{z^2}{6} - \frac{z^3}{9} - \frac{z^4}{9} - \frac{z^6}{54}
+  \ge 1 - \frac{z^2}{6} - \frac{z^3}{4},
+\]
+using $\frac{1}{9} + \frac{1}{9} + \frac{1}{54} = \frac{13}{54} < \frac{1}{4}$ (notice the $z^5$ term vanishes identically: $-\frac{1}{18} + \frac{1}{18} = 0$). Setting $z = x/n \in [0, 1]$ ($x \in [0, n]$) and applying Bernoulli's inequality $(1 - \varepsilon)^n \ge 1 - n\varepsilon$ yields
+\[
+  \gamma_p\!\left(\sqrt{\frac{8x}{n R_1(u)}}\right)^n
+  \ge e^{-x}\!\left(1 - \frac{x^2}{6n} - \frac{x^3}{4n^2}\right) \qquad \forall\, x \in [0, n].
+\]
+
+\textbf{Step 4 (Universal odd-$n$ negative tail bound).}
+Since $\min_{y \ge 0} \gamma_\infty(y) > -0.1323 > -\frac{2}{15}$, averaging against $\frac{t^{2u} e^{-t}}{\Gamma(1+2u)}\,dt$ implies $\gamma_p(w) \ge -\frac{2}{15}$ globally for every $p > 0$ and $w \ge 0$. Hence, for every odd $n \ge 3$ (and trivially for even $n$, where $\gamma_p^n \ge 0$),
+\begin{align*}
+  \frac{\Gamma(1+2u)}{2}\int_{\{\gamma_p(s/\sqrt{n}) < 0\}} s\,|\gamma_p(s/\sqrt{n})|^n\,ds
+  &\le \frac{\Gamma(1+2u)}{2}\cdot n\left(\frac{2}{15}\right)^{n-2}\int_0^\infty w\,\gamma_p(w)^2\,dw \\
+  &= n\left(\frac{2}{15}\right)^{n-2} 2^{-2u},
+\end{align*}
+using the exact $L^2$ identity $\frac{\Gamma(1+2u)}{2}\int_0^\infty w\,\gamma_p(w)^2\,dw = \frac{1}{2}A_{2,p}(a^{(2)}) = 2^{-2u}$.
+
+\textbf{Step 5 (Assembly).}
+Substituting $w = \sqrt{\frac{8x}{n R_1(u)}}$ ($s\,ds = \frac{4}{R_1(u)}\,dx$) into~\eqref{eq:Anp-def} and integrating over $x \in [0, n]$ (using $\int_0^n e^{-x}\,dx = 1 - e^{-n}$, $\int_0^n x^2 e^{-x}\,dx < 2$, $\int_0^n x^3 e^{-x}\,dx < 6$) gives
+\[
+  \frac{A_{n,p}(a^{(n)})}{2^{1-2u}}
+  \ge e^{h(u)}\left(1 - e^{-n} - \frac{1}{3n} - \frac{3}{2n^2}\right) - n\left(\frac{2}{15}\right)^{n-2},
+\]
+where $h(u) := 2u\ln 2 + 2\ln\Gamma(1+2u) - \ln\Gamma(1+4u)$.
+Since $h''(u) = 8\psi_1(1+2u) - 16\psi_1(1+4u)$ satisfies
+\[
+  h'''(u) = 16\psi_2(1+2u) - 64\psi_2(1+4u)
+  = 32 \sum_{k=1}^\infty \left(\frac{4}{(k+4u)^3} - \frac{1}{(k+2u)^3}\right) > 0
+\]
+for all $u \in [0, 1/3]$ (as $k + 4u < 4^{1/3}(k + 2u)$ holds whenever $u \le \frac{4^{1/3}-1}{4 - 2\cdot 4^{1/3}} k \approx 0.711 k$), $h''(u)$ is strictly increasing on $[0, 1/3]$, so $h''(u) \ge h''(0) = -\frac{4\pi^2}{3}$ everywhere on $[0, 1/3]$.
+Therefore $h(u) \ge (2\ln 2)u - \frac{2\pi^2}{3} u^2$, and:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item For $p \ge 12$ ($u \in (0, 1/12]$): notice that for fixed $u > 0$, the lower bound
+  \[
+    L(u, x) := e^{h(u)}\left(1 - e^{-x} - \frac{1}{3x} - \frac{3}{2x^2}\right) - x\left(\frac{2}{15}\right)^{x-2}
+  \]
+  is \emph{strictly increasing} in $x$ for all $x \ge 7$ (every term $-e^{-x}$, $-\frac{1}{3x}$, $-\frac{3}{2x^2}$, and $-x(2/15)^{x-2}$ increases strictly with $x$ on $[7, \infty)$). Thus, for every integer $n \ge x_0 := \frac{1}{(6\ln 2)u} + 6$, we have $L(u, n) \ge L(u, x_0)$. Setting $y := x_0 - 6 = \frac{1}{(6\ln 2)u} \ge \frac{12}{6\ln 2} > 2.885$ (so $x_0 = y + 6 > 8.885$ and $u = \frac{1}{(6\ln 2)y}$ exactly), we retain the cubic Taylor term from $h'''(u)$: since every summand of $h'''(u) = 32\sum_{k=1}^\infty (\frac{4}{(k+4u)^3} - \frac{1}{(k+2u)^3})$ is positive on $[0, 1/12]$, bounding the positive terms at $u = 1/12$ and the negative terms at $u = 0$ for $k = 1, 2, 3$ gives
+  \[
+    h'''(u) \ge 32\left[\left(\frac{27}{16} - 1\right) + \left(\frac{108}{343} - \frac{1}{8}\right) + \left(\frac{27}{250} - \frac{1}{27}\right)\right] > 30.3 > 30,
+  \]
+  whence $h(u) \ge (2\ln 2)u - \frac{2\pi^2}{3}u^2 + 5u^3$ on $[0, 1/12]$. Using $e^{h} \ge 1 + h + \frac{h^2}{2}$ (valid for all $h \ge 0$, and $h(u) \ge u(2\ln 2 - \frac{2\pi^2}{3}\cdot\frac{1}{12}) > 0$ on $(0, 1/12]$) gives
+  \begin{align*}
+    e^{h(u)} - \bigl(1 + (2\ln 2)u - 6u^2\bigr)
+    &\ge \left(6 - \frac{2\pi^2}{3} + 2(\ln 2)^2\right)u^2 + \left(5 - \frac{4\pi^2\ln 2}{3}\right)u^3 \\
+    &> 0.381\,u^2 - 4.122\,u^3 = u^2(0.381 - 4.122u) > 0
+  \end{align*}
+  for all $u \in (0, 1/12]$ (as $4.122/12 < 0.344 < 0.381$). Since $6/(6\ln 2)^2 < 0.3469 < \frac{7}{20}$, we obtain
+  \[
+    e^{h(u)} \ge 1 + (2\ln 2)u - 6u^2 \ge 1 + \frac{1}{3y} - \frac{7}{20\,y^2}.
+  \]
+  Direct algebraic expansion yields the exact rational identity
+  \[
+    \left(1 + \frac{1}{3y} - \frac{7}{20\,y^2}\right)\left(1 - \frac{1}{3(y+6)} - \frac{3}{2(y+6)^2}\right) - 1
+    = \frac{14y^2 + 2430y - 4095}{360\,y^2(y+6)^2}.
+  \]
+  For all $y \ge 2.885$, $1430 y > 4125 > 4095$, so the numerator exceeds $14y^2 + 1000y > 14y^2$, giving main excess $> \frac{14y^2}{360 y^2 x_0^2} = \frac{7}{180\,x_0^2}$. Meanwhile, since $h''(u) < 0$ on $[0, 1/12]$ (as $h''(1/12) = 8\psi_1(7/6) - 16\psi_1(4/3) < 0$), $h(u) \le (2\ln 2)u \le \frac{\ln 2}{6} < 0.116$, so $e^{h(u)} \le e^{0.116} < 1.13$. Hence
+  \[
+    e^{h(u)} e^{-x_0} + x_0\left(\frac{2}{15}\right)^{x_0 - 2}
+    \le 1.13\,e^{-x_0} + x_0\left(\frac{2}{15}\right)^{x_0 - 2}
+    < \frac{7}{180\,x_0^2}
+  \]
+  for all $x_0 \ge 8.885$ (at $x_0 = 8.885$, the left-hand side is $< 1.65\times 10^{-4} < 4.92\times 10^{-4} = \frac{7}{180\cdot 8.885^2}$, and $x^2 e^{-x}$ and $x^3(2/15)^{x-2}$ are strictly decreasing on $[8.885, \infty)$). Hence $L(u, n) \ge L(u, x_0) > 1$.
+  \item For $p \in [3, 12]$ ($u \in [1/12, 1/3]$, $n \ge 7$): because $h''$ is increasing and $h'(0) > 0$ while $h''(0) < 0$, $h$ is concave on $[0, u_0]$ and convex on $[u_0, 1/3]$, and in fact $h'(u) > 0$ on $[0, 0.20]$ and $h'(u) < 0$ on $[0.21, 1/3]$, so $\min_{u \in [1/12, 1/3]} e^{h(u)} = \min(e^{h(1/12)}, e^{h(1/3)}) = e^{h(1/12)} > 1.0818$ (and on $[1/8, 1/3]$, $e^{h(u)} \ge e^{h(1/3)} > 1.0865$). For $p \in [8, 12]$ we have $n \ge 8$, giving $1.0818(1 - e^{-8} - \frac{1}{24} - \frac{3}{128}) - 8(2/15)^6 > 1.011 > 1$; for $p \in [3, 8]$ we have $n \ge 7$, giving $1.0865(1 - e^{-7} - \frac{1}{21} - \frac{3}{98}) - 7(2/15)^5 > 1.0001 > 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorems~\ref{thm:resilience} and~\ref{thm:dimfree}: Three-Regime Architecture}
+
+Without loss of generality, assume $a_1 \ge a_2 \ge \dots \ge a_n \ge 0$ with $\sum_{j=1}^n a_j^2 = 1$, and set $t_j := a_j^2 \in [0, 1]$ ($\sum_{j=1}^n t_j = 1$). Following the exact partition threshold $t_{\mathrm{split}} = 2/5 < 1/2 \le 2^{2u - 1}$ (kernel-verified in Lean \texttt{thm\_L5\_split\_below\_half}), we partition $S_\C^{n-1}$ into three exhaustive regimes:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Regime I (Geometric Projection, $t_1 \ge 2^{2u - 1}$):} $a_1 \ge \sqrt{2^{2u - 1}}$.
+  \item \textbf{Regime II (Partial-Coordinate Kernel, $2/5 \le t_1 \le 2^{2u - 1}$):} proves Theorem~\ref{thm:dimfree} uniformly for all $n \ge 2$.
+  \item \textbf{Regime III (H\"older Concave-Cubic Gluing, $t_1 \le 2/5$):} proves Theorem~\ref{thm:resilience} for all $n \le \max(6, \lfloor p/(6\ln 2) \rfloor)$.
+\end{enumerate}
+
+\subsection{Regime I: Exact Geometric Projection Bound (\texorpdfstring{$a_1 \ge \sqrt{2^{2u - 1}}$}{a1 >= sqrt(2\string^(2u-1))})}
+
+By the geometric projection inequality of König--Koldobsky~\cite{KonigKoldobsky2011} (Lemma~3.1 of~\cite{JakimiukKonig2025}), projecting the section $B_p^n(\C) \cap a^\perp$ onto the orthogonal complement of $e_1$ scales volume by $a_1^{-2}$ and lands inside $B_p^{n-1}(\C)$, yielding
+\[
+  A_{n,p}(a) \le \frac{1}{a_1^2} = \frac{1}{t_1} \le 2^{1 - 2u} \qquad \text{whenever } t_1 \ge 2^{2u - 1}.
+\]
+Strict inequality holds for $t_1 > 2^{2u - 1}$. At the boundary $t_1 = 2^{2u - 1}$, for $u = 0$ ($t_1 = 1/2$) equality holds if and only if $a \in \mathcal{O}_\C(a^{(2)})$, while for $u > 0$ strict inequality $A_{n,p}(a) < 2^{1-2u}$ follows immediately from the overlapping Regime~II Partial-Coordinate Kernel certificate below (since $t_1 = 2^{2u - 1} \in (1/2, 0.5359]$ lies strictly inside the smooth corner box $\delta = 2t_1 - 1 \in [-0.10, +0.075]$ with $\delta > 0$; formalized in Lean as \texttt{thm\_L4\_regime\_I\_gluing}).
+
+\subsection{Regime II: Dimension-Free Partial-Coordinate Kernel (\texorpdfstring{$2/5 \le t_1 \le 2^{2u - 1}$}{2/5 <= t1 <= 2\string^(2u-1)})}
+
+Suppose $a_1^2 = t_1 \in [2/5, 2^{2u-1}]$ and $\sum_{j=2}^n a_j^2 = 1 - t_1 > 0$. Applying Hölder's inequality to the $n-1$ residual coordinates $a_2, \dots, a_n$ with exponents $r_j := \frac{1 - t_1}{a_j^2} \ge 1$ ($\sum_{j=2}^n \frac{1}{r_j} = 1$) while keeping the leading coordinate $a_1$ \emph{uncoupled} gives
+\begin{equation}\label{eq:pck-def}
+  A_{n,p}(a)
+  \le \prod_{j=2}^n K_p^{\C}(a_1, r_j)^{1/r_j}
+  \le \sup_{r \ge 1} K_p^{\C}(a_1, r),
+\end{equation}
+where the \emph{Complex Partial-Coordinate Kernel} is defined for $a_1 \in [\sqrt{2/5}, \sqrt{2^{2u-1}}]$ and $r \ge 1$ by
+\[
+  K_p^{\C}(a_1, r) := \frac{\Gamma(1 + 2u)}{2} \int_0^\infty s\,|\gamma_p(a_1 s)|\,|\gamma_p(a_2 s)|^r\,ds,
+  \qquad a_2 := \sqrt{\frac{1 - a_1^2}{r}}.
+\]
+Notice that $K_p^{\C}(1/\sqrt{2}, 1) = A_{2,p}(a^{(2)}) = 2^{1-2u}$ identically, and $K_p^{\C}(a_1, r)$ is completely independent of the ambient dimension $n$! We decompose the parameter strip $(t_1, r) \in [2/5, 2^{2u-1}] \times [1, \infty)$ into three overlapping regions certified in Module~4 across all $50$ slabs of $u \in [0, 1/20]$:
+
+\subsubsection*{Module 4A: Exact First-Lobe Cauchy--Schwarz Smooth-Corner Envelope}
+Set $\delta := 2t_1 - 1 \in [-0.10, +0.075]$ (covering $t_1 \in [0.45, 0.5375]$, which contains $[0.45, 2^{2u-1}]$ for all $u \in [0, 1/20]$ since $2^{1/10 - 1} < 0.5359 < 0.5375$) and $\rho := r - 1 \in [0, 0.10]$. A classic obstruction at $p = \infty$ ($u = 0$) is that the integral $K_\infty^{\C}(a_1, r)$ is \emph{not} $C^2$ at the extremal point $(\delta, \rho) = (0, 0)$ because $\int_0^\infty s\,|\gamma_\infty(a_1 s)|\,|\gamma_\infty(a_2 s)|\,ds$ has slowly decaying $s^{-2}$ tails when $a_1 = a_2$.
+
+We resolve this completely by splitting the integral at $S_0 = 5$, which lies strictly inside the first positive lobe for both $a_1 s \le 5\sqrt{0.5375} < 3.67 < 3.75$ and $a_2 s \le 5\sqrt{0.55} < 3.71 < 3.75$! On $[S_0, \infty)$, since $|\gamma_p(w)| \le M_{\mathrm{tail}} := \frac{175}{1000}$ for all $w \ge 3.24$ (certified in Module~1A across all $50$ slabs) and $a_2 S_0 \ge 5\sqrt{0.4625/1.10} > 3.242$, applying Cauchy--Schwarz on $[S_0, \infty)$ yields
+\[
+  \frac{\Gamma(1+2u)}{2}\int_{S_0}^\infty s\,|\gamma_p(a_1 s)|\,|\gamma_p(a_2 s)|^{1+\rho}\,ds
+  \le M_{\mathrm{tail}}^\rho \cdot \frac{\sqrt{\Phi_2(a_1 S_0)\,\Phi_2(a_2 S_0)}}{a_1 a_2},
+\]
+where the residual $L^2$ energy $\Phi_2(W) := \frac{\Gamma(1+2u)}{2}\int_W^\infty w\,\gamma_p(w)^2\,dw$ admits the \emph{exact zero-tail-error} first-lobe formula
+\begin{equation}\label{eq:phi2-exact}
+  \Phi_2(W) = 2^{1 - 2u} - \frac{\Gamma(1+2u)}{2}\int_0^W w\,\gamma_p(w)^2\,dw
+  = 2^{1-2u} - \frac{\Gamma(1+2u)}{4}\int_0^{W^2} \psi_p(x)^2\,dx,
+\end{equation}
+with $\psi_p(x) := \gamma_p(\sqrt{x})$. Defining the smooth envelope
+\[
+  U_p(\delta, \rho)
+  := \frac{\Gamma(1+2u)}{2}\int_0^{S_0} s\,\gamma_p(a_1 s)\,\gamma_p(a_2 s)^{1+\rho}\,ds
+     + M_{\mathrm{tail}}^\rho\,\frac{\sqrt{\Phi_2(a_1 S_0)\,\Phi_2(a_2 S_0)}}{a_1 a_2} - 2^{1 - 2u},
+\]
+we have $K_p^{\C}(a_1, 1+\rho) - 2^{1-2u} \le U_p(\delta, \rho)$ everywhere on the corner box, $U_p \in C^\infty$ uniformly down to $u = 0$, $U_p(0, 0) = 0$, and $\partial_\delta U_p(0, 0) = 0$ by exact symmetry $a_1 \leftrightarrow a_2$ at $\rho = 0$! Module~4A certifies via 2nd-order exact-$\Q$ quadrature across all $50$ slabs that
+\[
+  \partial_{\delta\delta} U_p(\delta, 0) < 0 \quad (\delta \in [-0.10, +0.075]),
+  \qquad
+  \partial_\rho U_p(\delta, \rho) < 0 \quad ((\delta, \rho) \in [-0.10, +0.075] \times [0, 0.10]).
+\]
+By our Lean-verified theorem \texttt{thm\_L4\_smooth\_corner\_uniqueness}, this immediately implies $U_p(\delta, \rho) < 0$ everywhere on the wide corner except at $(\delta, \rho) = (0, 0)$, giving strict uniqueness of $a^{(2)}$!
+
+\subsubsection*{Module 4B: Platinum Gaussian-Factored Exterior (\texorpdfstring{$r \in [1, 6]$}{r in [1,6]} outside corner)}
+Outside the corner box with $r \in [1, 6]$, naive interval evaluation suffers from $r_{\mathrm{lo}}/r_{\mathrm{hi}}$ dependency when $a_2 = \sqrt{(1-t_1)/r}$. We eliminate this completely via the \emph{Platinum Gaussian-Factored Identity}: define $\phi_p(w) := e^{c_2(u) w^2}\gamma_p(w)$, where $c_2(u) = \frac{R_1(u)}{8}$ and $c_4(u) = \frac{3 R_1(u)^2 - 2 R_2(u)}{384} > 0$. Module~1B certifies across all $50$ slabs that $\phi_p(w)$ is positive, strictly decreasing ($\phi_p'(w) < 0$), and satisfies the zero-loss quartic sub-Gaussian bound $\phi_p(w) \le e^{-c_4(u) w^4}$ on $w \in [0, 3.75]$. Therefore, whenever $a_1 s \le 3.75$ and $a_2 s \le 3.75$, since $a_1^2 + r a_2^2 = 1$,
+\begin{align*}
+  s\,\gamma_p(a_1 s)\,\gamma_p(a_2 s)^r
+  &= \bigl(s e^{-c_2(u) s^2}\bigr)\,\phi_p(a_1 s)\,\phi_p(a_2 s)^r \\
+  &\le \bigl(s e^{-c_2(u) s^2}\bigr)\,\phi_p(a_1 s)\,\min\!\left(\phi_p(a_2 s)^{r_{\mathrm{lo}}},\; e^{-c_4(u)(1-t_1)^2 s^4 / r_{\mathrm{hi}}}\right).
+\end{align*}
+Integrating the exact Gaussian weight $s e^{-c_2 s^2}$ in closed form over each cell $[s_k, s_{k+1}]$ and combining with the Cauchy--Schwarz tail bound on $[14, \infty)$, Module~4B certifies $K_p^{\C}(a_1, r) < 2^{1-2u}$ on the entire exterior region across all $50$ slabs via adaptive branch-and-bound.
+
+\subsubsection*{Module 4C: Infinite Ray Closure (\texorpdfstring{$r \ge 6$}{r >= 6})}
+For all $r \ge 6$ and $t_1 \in [2/5, 2^{2u-1}]$, partition $[0, \infty)$ at $S_* := 3.75/a_2 = 3.75\sqrt{r/(1-t_1)} \ge 3.75\sqrt{10} > 11.85$. On $[0, S_*]$, $a_2 s \le 3.75$ implies $|\gamma_p(a_2 s)|^r \le e^{-c_2(1-t_1)s^2}$; because the integrands are non-negative, bounding $\int_0^{S_*} \le \int_0^{12} + \int_{12}^\infty$ (using $|\gamma_p(a_1 s)| \le 1$ on $[12, \infty)$, valid regardless of whether $S_* \le 12$ or $S_* > 12$) gives
+\begin{align*}
+  \frac{\Gamma(1+2u)}{2}\int_0^{S_*} s\,|\gamma_p(a_1 s)|\,|\gamma_p(a_2 s)|^r\,ds
+  &\le \frac{\Gamma(1+2u)}{2}\int_0^{12} s\,|\gamma_p(a_1 s)|\,e^{-c_2(1-t_1)s^2}\,ds \\
+  &\quad + \frac{\Gamma(1+2u)}{4 c_2(1-t_1)} e^{-144 c_2(1-t_1)}.
+\end{align*}
+On $[S_*, \infty)$, where $a_2 s \ge 3.75$ and $|\gamma_p(a_2 s)| \le 15/100$, using $|\gamma_p(a_1 s)| \le 1$ and substituting $w = a_2 s$ yields
+\begin{align*}
+  \frac{\Gamma(1+2u)}{2}\int_{S_*}^\infty s\,|\gamma_p(a_1 s)|\,|\gamma_p(a_2 s)|^r\,ds
+  &\le \left(\frac{15}{100}\right)^{r-2}\frac{\Phi_2(3.75)}{a_2^2} \\
+  &= \frac{r(15/100)^{r-2}}{1 - t_1}\,\Phi_2(3.75)
+  \le \frac{243}{80000}\cdot\frac{\Phi_2(3.75)}{1-t_1},
+\end{align*}
+since $r(15/100)^{r-2} \le 6(3/20)^4 = \frac{243}{80000}$ for all $r \ge 6$. Summing both bounds gives the $r$-uniform enclosure
+\[
+  K_p^{\C}(a_1, r) \le \frac{\Gamma(1+2u)}{2}\int_0^{12} s\,|\gamma_p(a_1 s)|\,e^{-c_2(1-t_1)s^2}\,ds
+  + \frac{\Gamma(1+2u)}{4 c_2(1-t_1)} e^{-144 c_2(1-t_1)}
+  + \frac{243}{80000}\cdot\frac{\Phi_2(3.75)}{1-t_1},
+\]
+which Module~4C certifies is strictly below $2^{1-2u}$ for all $t_1 \in [2/5, 2^{2u-1}]$ across all $50$ slabs, completing the proof of Theorem~\ref{thm:dimfree}.
+
+\subsection{Regime III: Concave Cubic Majorant and Exact-Slope H\"older Gluing (\texorpdfstring{$t_1 \le 2/5$}{t1 <= 2/5})}
+
+Now assume $t_j = a_j^2 \in [0, 2/5]$ for all $j = 1, \dots, n$, with $\sum_{j=1}^n t_j = 1$. Applying full $n$-fold H\"older's inequality to~\eqref{eq:Anp-def} with exponents $r_j = 1/t_j \ge 5/2$ gives
+\begin{equation}\label{eq:holder-gp}
+  A_{n,p}(a) \le \prod_{j=1}^n I_p^{\C}(1/t_j)^{t_j} = 2^{1 - 2u}\exp\!\left(\sum_{j=1}^n g_p(t_j)\right),
+\end{equation}
+where $I_p^{\C}(r) := \frac{\Gamma(1+2u)}{2} r \int_0^\infty w |\gamma_p(w)|^r\,dw$ and $g_p(t) := t \ln\bigl(I_p^{\C}(1/t)/2^{1-2u}\bigr)$ for $t \in (0, 2/5]$, with $g_p(0) := 0$.
+
+\begin{lemma}[Exact Concave Cubic Majorant on {$t \in [0, 1/10]$}]\label{lem:cubic}
+For every $u \in [0, 1/20]$ and every $t \in [0, 1/10]$,
+\begin{equation}\label{eq:cubic-maj}
+  g_p(t) \le Q_u(t) := A(u)\,t - B(u)\,t^2 + C(u)\,t^3,
+\end{equation}
+where, setting $\lambda_c(u) := \frac{c_4(u)}{c_2(u)^2} = \frac{1}{2} - \frac{R_2(u)}{3 R_1(u)^2} \in (0, 1/6]$,
+\begin{align*}
+  A(u) &:= 2u\ln 2 + 2\ln\Gamma(1+2u) - \ln\Gamma(1+4u), \\
+  B(u) &:= 2\lambda_c(u) = 1 - \frac{2 R_2(u)}{3 R_1(u)^2}, \qquad
+  C(u) := \frac{1065}{100}\,\lambda_c(u)^2.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Set $r = 1/t \ge 10$ and split $I_p^{\C}(r)$ at $w = 3.75$. On $[0, 3.75]$, the certified quartic domination $|\gamma_p(w)| \le \exp(-c_2 w^2 - c_4 w^4)$ gives, upon substituting $x = r c_2 w^2$,
+\[
+  \frac{\Gamma(1+2u)}{2}\,r\int_0^{3.75} w |\gamma_p(w)|^r\,dw
+  \le \frac{\Gamma(1+2u)}{4 c_2} \int_0^\infty e^{-x} e^{-\lambda_c t x^2}\,dx
+  = 2\,\frac{\Gamma(1+2u)^2}{\Gamma(1+4u)} \int_0^\infty e^{-x} e^{-\lambda_c t x^2}\,dx.
+\]
+Using the elementary inequality $e^{-y} \le 1 - y + \frac{y^2}{2}$ for $y = \lambda_c t x^2 \ge 0$ yields
+\[
+  \int_0^\infty e^{-x} e^{-\lambda_c t x^2}\,dx
+  \le 1 - 2\lambda_c t + 12\lambda_c^2 t^2.
+\]
+On $[3.75, \infty)$, Module~1A certifies $|\gamma_p(w)| \le 15/100$, and using the trivial exact bound $\Phi_2(3.75) \le \Phi_2(0) = 2^{-2u} \le 1$, for $r = 1/t \ge 10$ the tail adds at most $r (15/100)^{r-2}\Phi_2(3.75) \le 10(0.15)^8 < 2.57\times 10^{-6}$. Dividing by the prefactor $2\Gamma(1+2u)^2/\Gamma(1+4u) > 1.97$ on $u \in [0, 1/20]$, the relative tail contribution is at most $\frac{1}{1.97}\,t^{-1}(0.15)^{1/t - 2} \le 0.01\,\lambda_c^2 t^2$ uniformly on $t \in (0, 1/10]$ (since $t \mapsto t^{-3}(0.15)^{1/t - 2}$ is strictly increasing on $(0, 1/10]$ with maximum $10^3(0.15)^8 < 2.57\times 10^{-4}$, giving relative ratio $< 1.31\times 10^{-4} < 2.62\times 10^{-4} < 0.01\lambda_c^2$ as $\lambda_c > 0.162$). Setting $\theta := \lambda_c t \in [0, 1/60]$ and $v := -2\theta + 10.65\theta^2 \in [-1/30, 0]$, direct Taylor expansion gives
+\[
+  e^v \ge 1 + v + \frac{v^2}{2} + \frac{v^3}{6}
+  \ge 1 - 2\theta + (10.65 + 2)\theta^2 - 22.6\theta^3
+  \ge 1 - 2\theta + 12.27\theta^2 > 1 - 2\theta + 12.01\theta^2,
+\]
+whence $\ln(1 - 2\lambda_c t + 12.01\lambda_c^2 t^2) \le -2\lambda_c t + 10.65\lambda_c^2 t^2$. Multiplying by $t$ yields~\eqref{eq:cubic-maj}.
+\end{proof}
+
+\subsubsection*{Zero-Calculus Tangent Factorization and Exact-Slope Gluing}
+For any $s \in [0, 1/10]$ and $t \in [0, 1/10]$, direct algebra (kernel-verified in Lean as \texttt{thm\_L2\_cubic\_majorant\_tangent}) yields the exact identity
+\begin{equation}\label{eq:cubic-tangent}
+  Q_u(t) - Q_u(s) - Q_u'(s)(t - s) = -(t - s)^2\bigl(B(u) - C(u)(t + 2s)\bigr).
+\end{equation}
+Module~2 certifies across all $50$ slabs covering $u \in [0, 1/20]$ that:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Strict concavity of $Q_u$:} $Q_u''(t) = -2B(u) + 6C(u)t < 0$ on $t \in [0, 22/100]$ (so $B(u) - C(u)(t+2s) > 0$ for all $t, s \in [0, 1/10]$).
+  \item \emph{Exact-slope root bound $t_*(u) < (6\ln 2) u$:} Let $t_*(u) = \frac{B - \sqrt{B^2 - 4AC}}{2C}$ be the unique positive root of $Q_u(t_*) = 0$.
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item On the asymptotic slabs $u \in [0, 1/100]$ ($p \ge 100$), where $Q_u((6\ln 2)u) = O(u^3)$ vanishes to third order as $u \to 0^+$, we factor out $u^3$ analytically via the exact trigamma bound $f''(u) = 8\psi_1(1+2u) - 16\psi_1(1+4u) \le -\frac{1155}{100}$ on $[0, 1/100]$ (whence $2\ln\Gamma(1+2u) - \ln\Gamma(1+4u) \le -\frac{1155}{200} u^2$) and $\frac{1}{3} - B(u) \le 5u^2$, proving
+    \[
+      \frac{Q_u((6\ln 2)u)}{u^3} \le -(6\ln 2)\frac{1155}{200} + (6\ln 2)^2\cdot 5 u + (6\ln 2)^3 C(u) < 0 \qquad \forall\, u \in (0, 1/100].
+    \]
+    \item On $u \in [1/100, 1/20]$, exact cancellation of the linear $2(\ln 2) u$ term in
+    \[
+      \frac{Q_u((6\ln 2)u)}{(6\ln 2) u} = f(u) + (6\ln 2) u \left(\frac{1}{3} - B(u)\right) + (6\ln 2)^2 u^2 C(u) < 0
+    \]
+    is certified directly across all $40$ slabs (subdivided into $10$ micro-slabs each).
+  \end{itemize}
+  \item \emph{Global supporting tangent on $[9/100, 2/5]$:} Setting $\alpha_*(u) := Q_u'(t_*(u)) = -t_*(u)\sqrt{B^2 - 4AC} < 0$, we certify $g_p(t) < \alpha_*(u)\bigl(t - t_*(u)\bigr)$ for all $t \in [9/100, 2/5]$ across all $50$ slabs using our $O(\Delta r^2)$ convexity-accelerated bound on $F(r) = \int_0^{12} w |\gamma_p(w)|^r\,dw$ (since $F$ is convex and decreasing in $r$, $r F(r) \le \max(r_{\mathrm{lo}} F(r_{\mathrm{lo}}), r_{\mathrm{hi}} F(r_{\mathrm{hi}})) + \frac{1}{4}(r_{\mathrm{hi}}-r_{\mathrm{lo}})(F(r_{\mathrm{lo}}) - F(r_{\mathrm{hi}}))$).
+\end{enumerate}
+Summing $g_p(t_j) \le \alpha_*(u)(t_j - t_*(u))$ over $j = 1, \dots, n$ (Lean \texttt{thm\_L3\_jensen\_tangent\_gluing}) yields
+\[
+  \sum_{j=1}^n g_p(t_j) \le \alpha_*(u)\bigl(1 - n\,t_*(u)\bigr) < 0
+\]
+whenever $n \le \frac{1}{t_*(u)}$, which holds for every integer $n \le \lfloor \frac{p}{6\ln 2} \rfloor$ since $t_*(u) < (6\ln 2) u = \frac{6\ln 2}{p}$!
+
+\subsubsection*{Module 3: Sharp \texorpdfstring{$n = 6$}{n=6} Closure on \texorpdfstring{$p \in [20, 25]$}{p in [20,25]}}
+For $p \ge 25$, $\lfloor \frac{p}{6\ln 2} \rfloor \ge 6$ already follows from Module~2. On the remaining $10$ slabs $u \in [40/1000, 50/1000]$ ($p \in [20, 25]$), Module~3 certifies that the single explicit rational supporting line through $t_0 = 1/6$ with constant slope $\alpha_6 := -\frac{565}{10000}$ strictly dominates $Q_u(t)$ on $[0, 1/10]$ and strictly dominates $g_p(t)$ on $[1/10, 2/5]$:
+\[
+  g_p(t) < -\frac{565}{10000}\left(t - \frac{1}{6}\right) \qquad \forall\, t \in [0, 2/5],\; \forall\, p \in [20, 25].
+\]
+Summing over $n \le 6$ gives $\sum_{j=1}^n g_p(t_j) < -\frac{565}{10000}(1 - \frac{n}{6}) \le 0$, proving $A_{n,p}(a) < 2^{1-2/p}$ strictly for all $n \le 6$ and all $p \in [20, 25]$. Combining Regimes~I, II, and~III via Lean's master gluing theorem \texttt{thm\_L5\_master\_three\_regime\_gluing} completes the proof of Theorem~\ref{thm:resilience}. \qed
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig1_phase_diagram.pdf}
+\caption{Exact $(p, n)$ resilience phase diagram of complex polydisc slicing in $\ell_p^n(\C)$, comparing our unconditional exact-slope resilience theorem ($p \ge 20$, $n \le \max(6, \lfloor p/(6\ln 2) \rfloor)$), sharp non-resilience ($n \ge p/(6\ln 2) + 6$), the $13$ exact-$\Q$ certified crossing brackets $p_0(n)$, the asymptotic curve~\eqref{eq:p0-asymp}, and the prior Jakimiuk--K\"onig~\cite{JakimiukKonig2025} bounds.}
+\label{fig:phase}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig2_jensen_overlap.pdf}
+\caption{Regime~III supporting-line geometry on $t \in [0, 2/5]$: exact concave cubic majorant $Q_u(t)$ on $[0, 1/10]$, supporting tangent $\alpha_*(u)(t - t_*(u))$ certifying $n \le \lfloor p/(6\ln 2) \rfloor$, and universal rational line $\alpha_6(t - 1/6)$ ($\alpha_6 = -565/10000$) certifying $n \le 6$ down to $p = 20$.}
+\label{fig:jensen}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig3_kernel_and_margins.pdf}
+\caption{Regime~II dimension-free closure ($a_1 \ge \sqrt{2/5}$) and worst-case certified exact-$\Q$ margins across all $50$ uniform slabs covering $u = 1/p \in [0, 1/20]$.}
+\label{fig:margins}
+\end{figure}
+
+\section{Exact-\texorpdfstring{$\Q$}{Q} Interval Certification and Constructive Lean~4.36.0 Formalization}
+
+To eliminate floating-point rounding hazards entirely, our computational certification is implemented in pure arbitrary-precision integer arithmetic (\texttt{FP} $= 10^{12}$) with outwardly rounded interval primitives (\texttt{src/fp\_iv.py}) audited by a strict AST verifier (\texttt{src/verify\_zero\_float.py}) forbidding all \texttt{float}/\texttt{complex} literals, binary \texttt{/} and \texttt{**} operators, and floating-point library imports (\texttt{math}, \texttt{numpy}, \texttt{scipy}, \texttt{mpmath}). All $50$ uniform slabs $[k/1000, (k+1)/1000]$ ($k = 0, \dots, 49$) cover $u \in [0, 1/20]$ with zero gaps, and every module's worst-case certified margin is summarized in Table~\ref{tab:cert-summary}.
+
+Complementing the exact-$\Q$ certifier, the algebraic and logical skeleton of the proof is formally verified in constructive \texttt{Init}-only Lean~4.36.0 (\texttt{lean/ComplexPolydisc.lean} + \texttt{lean/AuditAxioms.lean}, compiled with \texttt{-DwarningAsError=true}); we emphasize clearly that Lean verifies the exact rational identities, tangent factorization, three-regime gluing logic, and slab-partition contiguity, while all continuous analytic inequalities (Modules~1--5) are certified by the AST-audited exact-$\Q$ Python interval verifier detailed in Appendix~\ref{app:interval}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{18/18 theorems verified, \texttt{0} \texttt{sorry}, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{Lean.ofReduceBool}} ($11$ theorems depend on no axioms at all; $7$ depend only on \texttt{[propext, Quot.sound]}).
+  \item \emph{Level 1 (\texttt{thm\_L1\_*}):} Exact rational verification of $c_4 = 1/384$, slope $1/3$, vanishing $O(n^{-2})$ cancellation $24/72 - 6/18 = 0$, $O(n^{-3})$ coefficient $+1/45$, quartic $w^6$ cancellation, and Bernoulli $x^3$ coefficient $1/9216$.
+  \item \emph{Levels 2--5 (\texttt{thm\_L2\_*}--\texttt{thm\_L5\_*}):} Zero-calculus algebraic cubic tangent factorization~\eqref{eq:cubic-tangent}, strict Jensen tangent-line gluing, Regime~II smooth-corner uniqueness, Regime~I geometric projection gluing, master three-regime gluing, kernel-verified gap-free contiguity of all $50$ $u$-slabs covering $[0, 1/20]$ and all $10$ Module-3 slabs covering $[40/1000, 50/1000]$, $1974/100 < 20$, and $2/5 < 1/2$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of AST-audited exact-$\Q$ certificate (\texttt{50} uniform slabs covering $u \in [0, 1/20]$) and cryptographic SHA-256 artifact hashes.}
+\label{tab:cert-summary}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Certified Inequality & Worst-Case Value (Status) \\
+\midrule
+Module 1A (Tail) & $\sup_{w \ge 3.4} |\gamma_p(w)| < 0.15$ & $\le 0.135529$ (50/50 PASS) \\
+Module 1A (Watson) & $1.61\,\frac{\Gamma(1+u/2)}{\Gamma(1+2u)}\,12^{-3/2} < 0.041$ & $\le 0.040159$ (50/50 PASS) \\
+Module 1B (Quartic) & $\min_{[1.75,3.75]}(e^{-c_2 w^2 - c_4 w^4} - \gamma_p) > 0$ & $\ge +9.43 \times 10^{-4}$ (50/50 PASS) \\
+Module 2 (Slope) & $-Q_u((6\ln 2) u) > 0$ ($u^3$-factored on $[0,0.01]$) & $\ge +7.62 \times 10^{-5}$ (50/50 PASS) \\
+Module 2 (Tangent) & $\max_{[0.09,0.40]}(g_p(t) - \alpha_*(t-t_*)) < 0$ & $\le -8.79 \times 10^{-8}$ (50/50 PASS) \\
+Module 3 ($n \le 6$) & $\max_{[0,0.40]}(g_p(t) + \frac{565}{10000}(t-\frac{1}{6})) < 0$ & $\le -8.48 \times 10^{-7}$ (10/10 PASS) \\
+Module 4A (Corner) & $\max \partial_{\delta\delta} U_p(\delta,0),\; \max \partial_\rho U_p < 0$ & $\le -1.12\times 10^{-3},\; -3.31\times 10^{-7}$ \\
+Module 4B (Exterior) & $\max(K_p^{\C} - 2^{1-2u}) < 0$ on $r \in [1, 6]$ & $\le -1.67 \times 10^{-6}$ (50/50 PASS) \\
+Module 4C (Ray $r \ge 6$) & $\max(K_p^{\C} - 2^{1-2u}) < 0$ on $r \ge 6$ & $\le -9.34 \times 10^{-5}$ (50/50 PASS) \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+{\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Verified Artifact & Cryptographic SHA-256 Digest \\
+\midrule
+\texttt{src/fp\_iv.py} (C01 Pure) & \texttt{\tiny 20710540abf8314cc97a5d91b12b0610b7415f4242e972b9075e12772c481dc9} \\
+\texttt{src/cert\_complex\_polydisc.py} & \texttt{\tiny 3bb1431818ae1762ba731cbc08eace3c554808066854d88cf51cf23ccd25d4a4} \\
+\texttt{complex\_polydisc\_certificate.json} & \texttt{\tiny 6fd7df498492c149c572881aecc9e75983547e1ba0ad7d0287a7459bd73c6e16} \\
+\texttt{lean/ComplexPolydisc.lean} (18/18) & \texttt{\tiny 0d3292e01be6206e93ea457e72cd938462646315bd0288257634a23d8bf75f2e} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Scope, Limitations, and Open Problems}
+
+We highlight three precise boundaries of our results and natural open directions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Even vs.\ odd dimension parity at small $n$:} For even $n$, $\gamma_p(w)^n \ge 0$ everywhere, whereas for odd $n$ negative side lobes introduce an exponentially small $O(0.133^n)$ signed correction. Our exact-$\Q$ Module~5 brackets rigorously track signed side lobes for odd $n$ (certifying $p_0(3) \in [6.20, 7.25]$ bracketing $p_0^{\mathrm{asymp}}(3) \approx 7.04$, Table~\ref{tab:p0-brackets}), and Theorem~\ref{thm:nonresilience} absorbs them uniformly via $n(2/15)^{n-2}$.
+  \item \emph{Finite-exponent region $2 < p < 20$:} Theorem~\ref{thm:asymptotic}(c) shows $p_0(3) \in [6.20, 7.25]$, $p_0(4) \in [11.60, 11.80]$, and $p_0(5) \in [15.46, 15.54]$. Extending our Partial-Coordinate Kernel and smooth-corner analysis into $p \in [p_0(n), 20)$ for $n \in \{3, 4, 5\}$ remains open.
+  \item \emph{Exact critical-curve resilience:} Does $a^{(2)}$ remain the global maximizer of $A_{n,p}(a)$ over all $a \in S_\C^{n-1}$ all the way down to the exact diagonal crossing exponent $p = p_0(n)$ for every $n \ge 3$, or can an asymmetric unit vector beat $a^{(2)}$ strictly before $a^{(n)}$ does at some finite $n$?
+\end{enumerate}
+
+\section*{Reproducibility and Availability}
+
+The complete source code, AST-audited exact-$\Q$ certifier, cryptographic certificate manifest, adversarial \texttt{pytest} suite, figure-generation scripts, and \texttt{Init}-only Lean~4.36.0 formalization are publicly released under the MIT License at \url{https://github.com/lluiseriksson/complex-polydisc-slicing-threshold}.
+
+\appendix
+\section{Exact-\texorpdfstring{$\Q$}{Q} Interval Quadrature, Slab-Uniformity, and Certification Specification}\label{app:interval}
+
+To ensure that Theorems~\ref{thm:resilience} and~\ref{thm:dimfree} are completely reproducible from the manuscript alone, this appendix documents every numerical enclosure, derivative remainder, and slab-uniformity mechanism implemented in \texttt{src/fp\_iv.py} and \texttt{src/cert\_complex\_polydisc.py}.
+
+\subsection{Fixed-Point Exact-\texorpdfstring{$\Q$}{Q} Arithmetic and Alternating Series Enclosures}
+Every real quantity is enclosed by a pair of integers $(a, b) \in \mathbb{Z}^2$ representing the exact rational interval $[a/\mathrm{FP},\, b/\mathrm{FP}]$ with $\mathrm{FP} := 10^{12}$. All arithmetic operations (\texttt{add\_iv}, \texttt{mul\_iv}, \texttt{div\_iv}, \texttt{sqrt\_iv}, \texttt{exp\_iv}, \texttt{log\_iv}, \texttt{gamma\_1\_plus\_iv}) use strictly integer floor/ceiling rounding so that every computed interval is a sound outer enclosure of the exact real value. An AST verifier (\texttt{src/verify\_zero\_float.py}) enforces zero \texttt{float}/\texttt{complex} literals, zero binary \texttt{/} and \texttt{**} operators, and zero floating-point library imports across all core verification modules.
+
+For any $u$-interval $U = [u_{\mathrm{lo}}, u_{\mathrm{hi}}] \subset [0, 1/20]$, we precompute exact outer enclosures of the series ratios $R_k(U) = \Gamma(1 + 2(k+1)U)/\Gamma(1 + 2U)$ for $0 \le k \le k_{\max}$ ($k_{\max} = 18$ on $[0, 3.75]$, $k_{\max} = 28$ on $[0, 12]$). Evaluating $\gamma_p(w)$ and $\psi_p(x) := \gamma_p(\sqrt{x})$ via the alternating power series~\eqref{eq:gammap-def} with ratio recurrence $b_k = b_{k-1}\cdot\frac{x/4}{k(k+1)}$ avoids fixed-point underflow and uses exact alternating remainder bounds once term magnitudes decrease ($k \ge 12$ on $w \le 3.75$; $k \ge 22$ on $w \le 12$).
+
+\subsection{Handling Non-Smooth Integrands \texorpdfstring{$|\gamma_p|^r$}{|gamma\_p|\string^r} Without Differentiating Across Zeros}
+Because $|\gamma_p(w)|^r$ is non-smooth at the zeros of $\gamma_p$, our certifier \emph{never} applies smooth quadrature rules across zeros. Every integral over $[0, \infty)$ is split strictly into three disjoint regimes:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Strictly positive first lobe $w \in [0, 3.75]$ ($x = w^2 \in [0, 225/16]$):} Module~1B certifies across all $50$ slabs that $\gamma_p(w) \ge 0.017 > 0$, $\gamma_p'(w) < 0$, and $\phi_p'(w) < 0$ on $(0, 3.75]$. Hence $f(x) := \psi_p(x)^r$ is $C^\infty$ and positive on $[0, 225/16]$, with second derivative
+  \[
+    f''(x) = r(r-1)\psi_p(x)^{r-2}\psi_p'(x)^2 + r\,\psi_p(x)^{r-1}\psi_p''(x) \ge r\,\psi_p(x)^{r-1}\psi_p''(x).
+  \]
+  We partition $[0, 225/16] = [0, 4] \cup [4, 225/16]$ into two uniform zones ($M_1 = 160$ cells of width $h_1 = 1/40$ on $[0, 4]$, eliminating the Euler--Maclaurin $f'(0)$ bias near $x=0$, and $M_2 = 60$ cells of width $h_2 = 161/960$ on $[4, 225/16]$). On each cell $[x_k, x_{k+1}]$, the exact one-sided convexity remainders for the trapezoidal upper bound and midpoint lower bound are
+  \begin{align*}
+    \int_{x_k}^{x_{k+1}} f(x)\,dx &= \frac{h}{2}\bigl(f(x_k)+f(x_{k+1})\bigr) - \frac{h^3}{12} f''(\xi_k) \\
+    &\le \frac{h}{2}\bigl(f(x_k)+f(x_{k+1})\bigr) + \frac{h^3}{12}\,r\,\psi_{\mathrm{hi}}(x_k)^{r-1}\max\!\bigl(0, -\psi''_{\mathrm{lo}}\bigr), \\
+    \int_{x_k}^{x_{k+1}} f(x)\,dx &= h\,f(x_{k+1/2}) + \frac{h^3}{24} f''(\eta_k) \\
+    &\ge h\,f(x_{k+1/2}) - \frac{h^3}{24}\,r\,\psi_{\mathrm{hi}}(x_k)^{r-1}\max\!\bigl(0, -\psi''_{\mathrm{lo}}\bigr),
+  \end{align*}
+  where $\psi''_{\mathrm{lo}}$ on $[x_k, x_{k+1}]$ is bounded from below via endpoint/midpoint series evaluations minus $h/100$, using $|\psi'''(x)| \le \sum_{k=3}^\infty \frac{R_k(u)(225/64)^{k-3}}{64(k-3)!(k+1)!} < 0.002 < \frac{1}{100}$ on $[0, 225/16]$.
+  \item \textbf{Oscillating side lobes $w \in [3.75, 12]$:} Zero-derivative monotone outer enclosure. We divide $[0, 12]$ into uniform cells $[j/S, (j+1)/S]$ ($S \in \{80, 160, 200\}$), enclose $\gamma_p$ on each cell via its midpoint series value plus the certified global Lipschitz radius $|\gamma_p'| \le 2/5$, set $|\gamma_p|_{\mathrm{hi}} := \max(|g_{\mathrm{lo}}|, |g_{\mathrm{hi}}|)$, and integrate $\int_{j/S}^{(j+1)/S} w\,dw = \frac{2j+1}{2S^2}$ in exact closed form.
+  \item \textbf{Infinite tail $w \in [12, \infty)$:} Lemma~\ref{lem:watson} gives $|\gamma_p(w)| < \frac{41}{1000}$, bounding the tail of $I_p^{\C}(r)$ by $r\,(41/1000)^{r-2}\Phi_2(12)$ with $\Phi_2(12)$ enclosed from~\eqref{eq:phi2-exact}.
+\end{enumerate}
+
+\subsection{Reconciling \texorpdfstring{$u$}{u}-Slab Uniformity with Tight Margins}
+A crucial architectural feature is that the global $u$-Lipschitz bound $|\partial_u \gamma_p| \le 9/2$ (Lemma~\ref{lem:lipschitz}) is \emph{never} applied on the first positive lobe $[0, 3.75]$ (which governs the $10^{-7}$-scale margins in Modules~2, 3, and~4A). Instead:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item On $[0, 3.75]$ (Modules~1B, 2, 3, 4A, and 5), every $\gamma_p(w)$ and $\psi_p(x)$ enclosure is computed directly from the alternating series with interval ratios $R_k([u_{\mathrm{lo}}, u_{\mathrm{hi}}])$, whose interval width scales proportionally to $\Delta u$ with tiny constant ($< 0.15\,\Delta u$ near $w = 1$).
+  \item The bound $|\partial_u \gamma_p| \le 9/2$ (radius $\frac{9}{4}\Delta u$ around $u_{\mathrm{mid}}$) is used \emph{only} on the far side-lobe table $w \in [3.75, 12]$ to avoid alternating-series cancellation at large $w$; because $|\gamma_p(w)| < 0.15$ there, raising to power $r \ge 2.5$ attenuates this radius by $r\cdot 0.15^{r-1} \le 0.02$ (and $< 10^{-4}$ at $r = 6$).
+  \item Whenever a coarse slab of width $\Delta u = 10^{-3}$ is tight, the certifier automatically subdivides $U$ into $n_{\mathrm{sub}} \in \{4, 6, 8\}$ contiguous micro-slabs (width down to $\Delta u = 1.25 \times 10^{-4}$ in Module~3 at $p = 20$ and $\Delta u = 5 \times 10^{-4}$ in Module~4B for $u \ge 0.04$).
+\end{itemize}
+
+\subsection{Uniform Handling of \texorpdfstring{$(\alpha_*(u), t_*(u))$}{(alpha*(u), t*(u))} and \texorpdfstring{$O(\Delta r^2)$}{O(dr\string^2)} Convexity Acceleration}
+On every slab $U = [u_{\mathrm{lo}}, u_{\mathrm{hi}}]$ with $u_{\mathrm{lo}} > 0$, we enclose $A(U), B(U), C(U)$ directly and compute sound interval enclosures $t_*(U) = \frac{B(U) - \sqrt{B(U)^2 - 4A(U)C(U)}}{2C(U)}$ and $\alpha_*(U) = -t_*(U)\sqrt{B(U)^2 - 4A(U)C(U)}$. On the boundary slab $U = [0, 1/1000]$ containing $u = 0$, to avoid $0/0$ cancellation we use the already-certified root bound $t_*(u) \in [0, (6\ln 2) u_{\mathrm{hi}}]$ and evaluate $\alpha_*(U) = A(U) - 2B(U)t_*(U) + 3C(U)t_*(U)^2$ (clamped above at $0$ since $Q_u'(t_*(u)) \le 0$).
+
+To enclose $I_p^{\C}(r)$ over a $t$-cell $[t_k, t_{k+1}]$ ($r \in [r_{\mathrm{lo}}, r_{\mathrm{hi}}] := [1/t_{k+1}, 1/t_k]$) without first-order derivative widening, observe that $F(r) := \int_0^{12} w |\gamma_p(w)|^r\,dw$ is convex and non-increasing on $(2, \infty)$. For every $r = (1-\theta)r_{\mathrm{lo}} + \theta r_{\mathrm{hi}}$ ($\theta \in [0, 1]$),
+\[
+  r F(r) \le (1-\theta) r_{\mathrm{lo}} F(r_{\mathrm{lo}}) + \theta r_{\mathrm{hi}} F(r_{\mathrm{hi}}) + \theta(1-\theta)(r_{\mathrm{hi}}-r_{\mathrm{lo}})\bigl(F(r_{\mathrm{lo}})-F(r_{\mathrm{hi}})\bigr),
+\]
+and using $\theta(1-\theta) \le \frac{1}{4}$ yields the exact $O((r_{\mathrm{hi}} - r_{\mathrm{lo}})^2)$ outer bound
+\begin{align*}
+  I_p^{\C}(r) &\le \frac{\Gamma(1+2u)}{2}\left[\max\bigl(r_{\mathrm{lo}} F_{\mathrm{hi}}(r_{\mathrm{lo}}),\, r_{\mathrm{hi}} F_{\mathrm{hi}}(r_{\mathrm{hi}})\bigr) + \frac{1}{4}(r_{\mathrm{hi}}-r_{\mathrm{lo}})\bigl(F_{\mathrm{hi}}(r_{\mathrm{lo}})-F_{\mathrm{lo}}(r_{\mathrm{hi}})\bigr)\right] \\
+  &\quad + r_{\mathrm{hi}}\!\left(\frac{41}{1000}\right)^{r_{\mathrm{lo}}-2}\!\Phi_2(12).
+\end{align*}
+Node values $(F_{\mathrm{lo}}, F_{\mathrm{hi}})$ are reused across adjacent cells, with adaptive $4$-way subdivision (down to width $1/1600$ in Module~2 and $1/3200$ in Module~3) whenever a coarse cell fails to clear $0$.
+
+\subsection{Full Specification of Modules 4A, 4B, and 4C}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Module 4A (Corner):} Encloses $\partial_{\delta\delta} U_p(\delta, 0)$ over $\delta \in [-0.10, +0.075]$ ($480$-cell midpoint quadrature on $s \in [0, 5]$) and $\partial_\rho U_p(\delta, \rho)$ over $[-0.10, +0.075] \times [0, 0.10]$, using exact mean-value derivative enclosures of $(\gamma_p, \gamma_p', \gamma_p'')$ on $[0, 3.75]$ and 2nd-order trapezoidal enclosures of $(\Phi_2(W), \Phi_2'(W), \Phi_2''(W))$ via~\eqref{eq:phi2-exact} ($n_{\mathrm{quad}} = 80$, remainder $\le W^6 / (144 n_{\mathrm{quad}}^2)$ from $|\frac{d^2}{dx^2}\psi_p(x)^2| < 1/12$).
+  \item \textbf{Module 4B (Exterior, $r \in [1, 6]$ outside corner):} Covers $(t_1, r) \in [2/5, 2^{2u-1}] \times [1, 6] \setminus ([0.45, 0.5375] \times [1, 1.10])$ via adaptive branch-and-bound up to depth~$4$ (splitting the wider box dimension or both), splitting $s \in [0, \infty)$ at $S_{\mathrm{ext}} = 14$. On $s \in [0, 14]$ with uniform step $1/s_{\mathrm{den}}$ ($s_{\mathrm{den}} \in \{20, 40, 80\}$ by depth): whenever \emph{both} $a_1 s \le 3.75$ and $a_2 s \le 3.75$, we apply the Gaussian-factored bound with precomputed closed-form cell weights $\int_{k/s_{\mathrm{den}}}^{(k+1)/s_{\mathrm{den}}} s e^{-c_{2,\mathrm{lo}} s^2}\,ds$; whenever \emph{either} $a_1 s > 3.75$ or $a_2 s > 3.75$ (still inside $s \le 14$), we fall back directly to the side-lobe monotone table $(|\gamma_p(a_1 s)|_{\mathrm{hi}}, |\gamma_p(a_2 s)|_{\mathrm{hi}})$ with exact cell weight $\frac{2k+1}{2 s_{\mathrm{den}}^2}$. On $s \in [14, \infty)$, Cauchy--Schwarz yields tail bound $(15/100)^{r_{\mathrm{lo}}-1}\sqrt{\Phi_2(14 a_{1,\mathrm{lo}})\Phi_2(14 a_{2,\mathrm{lo}})} / (a_{1,\mathrm{lo}} a_{2,\mathrm{lo}})$.
+  \item \textbf{Module 4C (Infinite Ray, $r \ge 6$):} Partitions $t_1 \in [2/5, 2^{2u-1}]$ into cells of width $1/200$ (adaptively refined to $1/800$), evaluating the $r$-uniform Gaussian-weighted integral on $[0, 12]$ with closed-form cell weights $\int s e^{-c_{2,\mathrm{lo}}(1-t_{1,\mathrm{hi}}) s^2}\,ds$ ($s_{\mathrm{den}} \in \{20, 40\}$), adding the exact Gaussian tail on $[12, \infty)$ plus $\frac{243}{80000}\,\Phi_2(3.75)/(1 - t_{1,\mathrm{hi}})$. Across all $50$ slabs, the worst-case certified excess is $\le -9.34 \times 10^{-5} < 0$ (even at the tightest boundary $p = 20, t_1 = 2/5$, where the limit $K_{20}^{\C}(\sqrt{2/5}, \infty) \approx 1.863$ clears $2^{0.9} \approx 1.866$ by $> 3 \times 10^{-3}$).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Ball1986}
+K.~Ball, \emph{Cube slicing in $\mathbb{R}^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{97} (1986), 465--473.
+
+\bibitem{ENT2024}
+A.~Eskenazis, P.~Nayar, and T.~Tkocz, \emph{Resilience of cube slicing in $\ell_p$}, Duke Math.\ J.\ \textbf{173} (2024), 3377--3412.
+
+\bibitem{Eriksson2026Resilience}
+L.~Eriksson, \emph{Quantitative resilience of Ball's $\ell_p$ cube slicing and Szarek's $\ell_q$ projection inequalities in the asymptotic regimes $p \ge 100$ and $1 \le q \le 1.01$}, AIRR.SCIENCE, \texttt{ARR-2026-67V91J7X9Q9QMT1J} (2026).
+
+\bibitem{Eriksson2026ExactThreshold}
+L.~Eriksson, \emph{Exact-threshold resolution of Ball's $\ell_p$ cube slicing and Szarek's $\ell_q$ projection inequalities}, AIRR.SCIENCE, \texttt{ARR-2026-0TM06P5GP89B3A96} (2026).
+
+\bibitem{JakimiukKonig2025}
+J.~Jakimiuk and H.~K\"onig, \emph{Volume of sections of complex $\ell_p^n$-balls}, Studia Math.\ \textbf{283} (2025), 177--201; \texttt{arXiv:2402.12552}.
+
+\bibitem{KoldobskyZymonopoulou2008}
+A.~Koldobsky and M.~Zymonopoulou, \emph{Extremal sections of complex $l_p$-balls, $0 < p \le 2$}, Studia Math.\ \textbf{159} (2003), 185--194.
+
+\bibitem{KonigKoldobsky2011}
+H.~K\"onig and A.~Koldobsky, \emph{Volumes of low-dimensional slabs and sections in the cube}, Adv.\ in Appl.\ Math.\ \textbf{47} (2011), 894--907.
+
+\bibitem{KonigKoldobsky2013}
+H.~K\"onig and A.~Koldobsky, \emph{On the maximal measure of sections of the $n$-cube}, in \emph{Geometric Analysis, Mathematical Relativity, and Nonlinear Partial Differential Equations}, Contemp.\ Math.\ \textbf{599}, AMS (2013), 123--155.
+
+\bibitem{MeyerPajor1988}
+M.~Meyer and A.~Pajor, \emph{Sections of the unit ball of $L_p^n$}, J.\ Funct.\ Anal.\ \textbf{80} (1988), 109--123.
+
+\bibitem{Oleszkiewicz2003}
+K.~Oleszkiewicz, \emph{On $p$-pseudostable random variables, Rosenthal spaces and $l_p^n$ ball slicing}, in \emph{Geometric Aspects of Functional Analysis}, Lecture Notes in Math.\ \textbf{1807}, Springer (2003), 188--210.
+
+\bibitem{OleszkiewiczPelczynski2000}
+K.~Oleszkiewicz and A.~Pe\l{}czy\'nski, \emph{Polydisc slicing in $\mathbb{C}^n$}, Studia Math.\ \textbf{142} (2000), 281--294.
+
+\bibitem{Watson1944}
+G.~N.~Watson, \emph{A Treatise on the Theory of Bessel Functions}, 2nd ed., Cambridge Univ.\ Press, 1944.
+\end{thebibliography}
+
+\end{document}
