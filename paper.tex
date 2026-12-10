@@ -9,7 +9,7 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{eso-pic}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black,pdftitle={Exact-Slope Quantitative Resolution of Complex Polydisc Slicing Resilience in l\_p\^{}n(C)},pdfauthor={Lluis Eriksson}]{hyperref}
 \usepackage{microtype}
 \usepackage{enumitem}
 \emergencystretch=3em
@@ -32,7 +32,7 @@
 \newcommand{\vol}{\operatorname{vol}}
 
 \title{\textbf{Exact-Slope Quantitative Resolution of Complex Polydisc Slicing Resilience in $\ell_p^n(\C)$:\\
-Vanishing $O(n^{-2})$ Cancellation, Dimension-Free Partial-Coordinate Kernels, and Complete Closure for $p \ge 20$}}
+Vanishing $O(n^{-2})$ Cancellation, Dimension-Free Partial-Coordinate Kernels, and Closure for $p \ge 20$}}
 \author{Lluis Eriksson\\
 \small Independent Researcher, \"Ostersund, Sweden\\
 \small \texttt{editor@airr.science}}
@@ -42,7 +42,7 @@ Vanishing $O(n^{-2})$ Cancellation, Dimension-Free Partial-Coordinate Kernels, a
 \AddToShipoutPictureFG*{%
   \AtPageLowerLeft{%
     \put(\LenToUnit{0.36in},\LenToUnit{0.5\paperheight}){%
-      \makebox(0,0){\rotatebox{90}{\textcolor[HTML]{4a4a4a}{\fontsize{16.5pt}{18pt}\selectfont\bfseries AIRR.SCIENCE\;\;$\cdot$\;\;ARR-2026-D3NKRVNGPFJD32HQ v1\;\;[Mathematics]\;\;10 Dec 2026}}}%
+      \makebox(0,0){\rotatebox{90}{\textcolor[HTML]{4a4a4a}{\fontsize{16.5pt}{18pt}\selectfont\bfseries AIRR.SCIENCE\;\;$\cdot$\;\;ARR-2026-6N2DSEDWGY9VVV5D v1\;\;[Mathematics]\;\;10 Dec 2026}}}%
     }%
   }%
 }
@@ -57,7 +57,7 @@ We resolve the quantitative and exact-slope structure of this complex slicing ph
   \[
     \frac{1}{2}A_{n,\infty}(a^{(n)}) = 1 - \frac{1}{3n} + 0\cdot n^{-2} + \frac{1}{45n^3} + O(n^{-4}),
   \]
-  owing to the exact algebraic cancellation $\frac{4!}{72} - \frac{3!}{18} = 0$. Consequently, every sequence of diagonal crossing exponents $p_0(n)$ (where $A_{n,p_0(n)}(a^{(n)}) = 2^{1-2/p_0(n)}$) satisfies $p_0(n) = (6\ln 2)\,n - \bigl(\ln 2 + \frac{\pi^2}{3\ln 2}\bigr) + O(n^{-1})$, identifying the sharp diagonal slope $c_* = \frac{1}{6\ln 2} \approx 0.240449$, which we complement with $13$ exact-$\Q$ certified crossing brackets $p_0(n)$ for $n \in \{3,\dots,10,15,20,30,50,100\}$ (in particular $p_0(6) \in [19.68, 19.74] < 20 < 23.79 < p_0(7)$).
+  owing to the exact algebraic cancellation $\frac{4!}{72} - \frac{3!}{18} = 0$. Consequently, every sequence of diagonal crossing exponents $p_0(n) \in [3, \infty)$ (where $A_{n,p_0(n)}(a^{(n)}) = 2^{1-2/p_0(n)}$) satisfies $p_0(n) = (6\ln 2)\,n - \bigl(\ln 2 + \frac{\pi^2}{3\ln 2}\bigr) + O(n^{-1})$, identifying the sharp diagonal slope $c_* = \frac{1}{6\ln 2} \approx 0.240449$, which we complement with $13$ exact-$\Q$ certified crossing brackets $p_0(n)$ for $n \in \{3,\dots,10,15,20,30,50,100\}$ (in particular $p_0(6) \in [19.68, 19.74] < 20 < 23.79 < p_0(7)$).
   \item \emph{Sharp unconditional non-resilience at the diagonal slope:} Via a five-step elementary Bernoulli lower bound using only the global alternating truncation of $2J_1(y)/y$ and log-convexity of $\Gamma$, we prove $A_{n,p}(a^{(n)}) > 2^{1-2/p}$ for all $p \ge 3$ and every integer $n \ge \frac{p}{6\ln 2} + 6$ (both even and odd $n$), sharpening Jakimiuk--K\"onig's linear slope to the exact constant $c_* = \frac{1}{6\ln 2}$.
   \item \emph{Unconditional exact-slope quantitative resilience for all $p \ge 20$:} For every $p \ge 20$ and every dimension $n \le \max\bigl(6, \lfloor \frac{p}{6\ln 2} \rfloor\bigr)$, we prove $A_{n,p}(a) \le 2^{1-2/p}$ for all $a \in S_\C^{n-1}$, with strict uniqueness of $a^{(2)}$ up to complex unimodular coordinate permutations. This lowers Jakimiuk--K\"onig's resilience threshold $p > 10^{56}$ and slope $1/1520$ to $p \ge 20$ and the sharp diagonal slope $1/(6\ln 2)$.
   \item \emph{Dimension-free resilience away from delocalized vectors:} For every $p \ge 20$ and \emph{every} $n \ge 2$ (uniformly as $n \to \infty$), whenever $\|a\|_\infty^2 \ge 2/5$ (i.e., $\|a\|_\infty \ge \sqrt{2/5}$), $A_{n,p}(a) \le 2^{1-2/p}$ with strict uniqueness of $a^{(2)}$.
@@ -116,7 +116,7 @@ Let $\mathcal{O}_\C(a^{(2)}) \subset S_\C^{n-1}$ denote the orbit of $a^{(2)} = 
     \qquad (n \to \infty),
   \end{equation}
   where the $n^{-2}$ coefficient vanishes identically via the exact cancellation $\frac{4!}{72} - \frac{3!}{18} = 0$.
-  \item For every integer $n \ge 3$, there exists at least one crossing exponent $p_0(n) \in (2, \infty)$ satisfying $A_{n,p_0(n)}(a^{(n)}) = 2^{1-2/p_0(n)}$, and every sequence of such crossing exponents satisfies as $n \to \infty$
+  \item For every integer $n \ge 3$, there exists at least one crossing exponent $p_0(n) \in [3, \infty)$ satisfying $A_{n,p_0(n)}(a^{(n)}) = 2^{1-2/p_0(n)}$, and every sequence of crossing exponents $p_0(n) \in [3, \infty)$ satisfies as $n \to \infty$
   \begin{equation}\label{eq:p0-asymp}
     p_0(n) = (6\ln 2)\,n - \left(\ln 2 + \frac{\pi^2}{3\ln 2}\right) + O(n^{-1}),
   \end{equation}
@@ -188,7 +188,7 @@ Recall Poisson's integral $\gamma_\infty(x) = \frac{2}{\pi}\int_{-1}^1 \sqrt{1-v
 \[
   |\gamma_\infty''(x)| \le \frac{1}{4}, \qquad |\gamma_\infty'''(x)| \le \frac{8}{15\pi} < 0.170.
 \]
-For the first derivative, $\gamma_\infty'(x) = -\frac{2 J_2(x)}{x}$ satisfies $|2 J_2(x)/x| \le \frac{x}{4} \le \frac{2}{5}$ for $x \in [0, 8/5]$ (from the alternating series $J_2(x) = \frac{x^2}{8}(1 - \frac{x^2}{12} + \dots)$), $|2 J_2(x)/x| \le \frac{1}{x} \le \frac{2}{5}$ for $x \ge 5/2$ (since $|J_2(x)| \le \frac{1}{2}$ globally), and on $x \in [8/5, 5/2]$ the alternating upper bound $\frac{x}{4}(1 - \frac{x^2}{12} + \frac{x^4}{384})$ attains maximum $< 0.312 < \frac{2}{5}$. Differentiating~\eqref{eq:gammap-def} $m$ times in $w$ yields
+For the first derivative, $\gamma_\infty'(x) = -\frac{2 J_2(x)}{x}$ satisfies $|2 J_2(x)/x| \le \frac{x}{4} \le \frac{2}{5}$ for $x \in [0, 8/5]$ (from the alternating series $J_2(x) = \frac{x^2}{8}(1 - \frac{x^2}{12} + \dots)$), $|2 J_2(x)/x| \le \frac{1}{x} \le \frac{2}{5}$ for $x \ge 5/2$ (since $|J_2(x)| \le \frac{1}{2}$ globally), and on $x \in [8/5, 5/2]$ the alternating upper bound $\frac{x}{4}(1 - \frac{x^2}{12} + \frac{x^4}{384})$ attains maximum $< 0.364 < \frac{2}{5}$. Differentiating~\eqref{eq:gammap-def} $m$ times in $w$ yields
 \[
   |\gamma_p^{(m)}(w)| \le \frac{\Gamma(1 + (m+2)u)}{\Gamma(1 + 2u)} \sup_{x \ge 0} |\gamma_\infty^{(m)}(x)|
   \le \sup_{x \ge 0} |\gamma_\infty^{(m)}(x)| \qquad (m = 1, 2, 3),
@@ -378,7 +378,7 @@ because, using the digamma series $\psi(1+x) = -\gamma_{\mathrm{EM}} + \sum_{k=1
   \frac{d}{du}\ln\frac{\Gamma(1+8u)\Gamma(1+2u)}{\Gamma(1+6u)\Gamma(1+4u)}
   &= \sum_{k=1}^\infty \left(\frac{12u}{(k+6u)(k+8u)} + \frac{8u}{(k+4u)(k+8u)} - \frac{4u}{(k+2u)(k+4u)}\right) > 0
 \end{align*}
-for every $u \in (0, 1/3]$ (each summand is strictly positive since $\frac{12}{(k+6u)(k+8u)} + \frac{8}{(k+4u)(k+8u)} > \frac{4}{(k+2u)(k+4u)}$ for all $k \ge 1$ and $u \le 1/3$). Thus $\beta(u)/\alpha(u)$ attains its maximum on $[0, 1/3]$ at $u = 1/3$, where $\frac{\Gamma(11/3)\Gamma(5/3)}{6\,\Gamma(3)\Gamma(7/3)} = \frac{5}{36}\cdot\frac{\Gamma(2/3)^2}{\Gamma(1/3)} < 0.254 < \frac{1}{3}$. Consequently, for all $z \in [0, 1]$ and all $p \ge 3$,
+for every $u \in (0, 1/3]$ (each summand is strictly positive since $\frac{12}{(k+6u)(k+8u)} + \frac{8}{(k+4u)(k+8u)} > \frac{4}{(k+2u)(k+4u)}$ for all $k \ge 1$ and $u \le 1/3$). Thus $\beta(u)/\alpha(u)$ attains its maximum on $[0, 1/3]$ at $u = 1/3$, where $\frac{\Gamma(11/3)\Gamma(5/3)}{6\,\Gamma(3)\Gamma(7/3)} = \frac{10}{27}\cdot\frac{\Gamma(2/3)^2}{\Gamma(1/3)} < 0.254 < \frac{1}{3}$. Consequently, for all $z \in [0, 1]$ and all $p \ge 3$,
 \[
   \gamma_p(w) \ge 1 - z + \alpha(u) z^2\left(1 - \frac{z}{3}\right) \ge 1 - z + \frac{z^2}{3} - \frac{z^3}{9} > 0.
 \]
@@ -497,8 +497,8 @@ We resolve this completely by splitting the integral at $S_0 = 5$, which lies st
 \]
 where the residual $L^2$ energy $\Phi_2(W) := \frac{\Gamma(1+2u)}{2}\int_W^\infty w\,\gamma_p(w)^2\,dw$ admits the \emph{exact zero-tail-error} first-lobe formula
 \begin{equation}\label{eq:phi2-exact}
-  \Phi_2(W) = 2^{1 - 2u} - \frac{\Gamma(1+2u)}{2}\int_0^W w\,\gamma_p(w)^2\,dw
-  = 2^{1-2u} - \frac{\Gamma(1+2u)}{4}\int_0^{W^2} \psi_p(x)^2\,dx,
+  \Phi_2(W) = 2^{-2u} - \frac{\Gamma(1+2u)}{2}\int_0^W w\,\gamma_p(w)^2\,dw
+  = 2^{-2u} - \frac{\Gamma(1+2u)}{4}\int_0^{W^2} \psi_p(x)^2\,dx,
 \end{equation}
 with $\psi_p(x) := \gamma_p(\sqrt{x})$. Defining the smooth envelope
 \[
@@ -514,8 +514,8 @@ we have $K_p^{\C}(a_1, 1+\rho) - 2^{1-2u} \le U_p(\delta, \rho)$ everywhere on t
 \]
 By our Lean-verified theorem \texttt{thm\_L4\_smooth\_corner\_uniqueness}, this immediately implies $U_p(\delta, \rho) < 0$ everywhere on the wide corner except at $(\delta, \rho) = (0, 0)$, giving strict uniqueness of $a^{(2)}$!
 
-\subsubsection*{Module 4B: Platinum Gaussian-Factored Exterior (\texorpdfstring{$r \in [1, 6]$}{r in [1,6]} outside corner)}
-Outside the corner box with $r \in [1, 6]$, naive interval evaluation suffers from $r_{\mathrm{lo}}/r_{\mathrm{hi}}$ dependency when $a_2 = \sqrt{(1-t_1)/r}$. We eliminate this completely via the \emph{Platinum Gaussian-Factored Identity}: define $\phi_p(w) := e^{c_2(u) w^2}\gamma_p(w)$, where $c_2(u) = \frac{R_1(u)}{8}$ and $c_4(u) = \frac{3 R_1(u)^2 - 2 R_2(u)}{384} > 0$. Module~1B certifies across all $50$ slabs that $\phi_p(w)$ is positive, strictly decreasing ($\phi_p'(w) < 0$), and satisfies the zero-loss quartic sub-Gaussian bound $\phi_p(w) \le e^{-c_4(u) w^4}$ on $w \in [0, 3.75]$. Therefore, whenever $a_1 s \le 3.75$ and $a_2 s \le 3.75$, since $a_1^2 + r a_2^2 = 1$,
+\subsubsection*{Module 4B: Gaussian-Factored Exterior (\texorpdfstring{$r \in [1, 6]$}{r in [1,6]} outside corner)}
+Outside the corner box with $r \in [1, 6]$, naive interval evaluation suffers from $r_{\mathrm{lo}}/r_{\mathrm{hi}}$ dependency when $a_2 = \sqrt{(1-t_1)/r}$. We eliminate this completely via the \emph{Gaussian-Factored Identity}: define $\phi_p(w) := e^{c_2(u) w^2}\gamma_p(w)$, where $c_2(u) = \frac{R_1(u)}{8}$ and $c_4(u) = \frac{3 R_1(u)^2 - 2 R_2(u)}{384} > 0$. Module~1B certifies across all $50$ slabs that $\phi_p(w)$ is positive, strictly decreasing ($\phi_p'(w) < 0$), and satisfies the zero-loss quartic sub-Gaussian bound $\phi_p(w) \le e^{-c_4(u) w^4}$ on the entire first-lobe domain $w \in [0, 3.75]$ (via $w^6$-factored power-series certification on $[0, 1.75]$ and interval grid certification on $[1.75, 3.75]$, detailed in Appendix~\ref{app:interval}). Therefore, whenever $a_1 s \le 3.75$ and $a_2 s \le 3.75$, since $a_1^2 + r a_2^2 = 1$,
 \begin{align*}
   s\,\gamma_p(a_1 s)\,\gamma_p(a_2 s)^r
   &= \bigl(s e^{-c_2(u) s^2}\bigr)\,\phi_p(a_1 s)\,\phi_p(a_2 s)^r \\
@@ -597,7 +597,7 @@ Module~2 certifies across all $50$ slabs covering $u \in [0, 1/20]$ that:
   \item \emph{Strict concavity of $Q_u$:} $Q_u''(t) = -2B(u) + 6C(u)t < 0$ on $t \in [0, 22/100]$ (so $B(u) - C(u)(t+2s) > 0$ for all $t, s \in [0, 1/10]$).
   \item \emph{Exact-slope root bound $t_*(u) < (6\ln 2) u$:} Let $t_*(u) = \frac{B - \sqrt{B^2 - 4AC}}{2C}$ be the unique positive root of $Q_u(t_*) = 0$.
   \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-    \item On the asymptotic slabs $u \in [0, 1/100]$ ($p \ge 100$), where $Q_u((6\ln 2)u) = O(u^3)$ vanishes to third order as $u \to 0^+$, we factor out $u^3$ analytically via the exact trigamma bound $f''(u) = 8\psi_1(1+2u) - 16\psi_1(1+4u) \le -\frac{1155}{100}$ on $[0, 1/100]$ (whence $2\ln\Gamma(1+2u) - \ln\Gamma(1+4u) \le -\frac{1155}{200} u^2$) and $\frac{1}{3} - B(u) \le 5u^2$, proving
+    \item On the asymptotic slabs $u \in [0, 1/100]$ ($p \ge 100$), where $Q_u((6\ln 2)u) = O(u^3)$ vanishes to third order as $u \to 0^+$, we factor out $u^3$ analytically via the exact trigamma bound $f''(u) = 8\psi_1(1+2u) - 16\psi_1(1+4u) \le -\frac{1155}{100}$ on $[0, 1/100]$ (whence $2\ln\Gamma(1+2u) - \ln\Gamma(1+4u) \le -\frac{1155}{200} u^2$) and $(1/3) - B(u) \le 5u^2$, proving
     \[
       \frac{Q_u((6\ln 2)u)}{u^3} \le -(6\ln 2)\frac{1155}{200} + (6\ln 2)^2\cdot 5 u + (6\ln 2)^3 C(u) < 0 \qquad \forall\, u \in (0, 1/100].
     \]
@@ -658,14 +658,15 @@ Complementing the exact-$\Q$ certifier, the algebraic and logical skeleton of th
 \centering
 \caption{Summary of AST-audited exact-$\Q$ certificate (\texttt{50} uniform slabs covering $u \in [0, 1/20]$) and cryptographic SHA-256 artifact hashes.}
 \label{tab:cert-summary}
-\small
+\footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
 Module & Certified Inequality & Worst-Case Value (Status) \\
 \midrule
 Module 1A (Tail) & $\sup_{w \ge 3.4} |\gamma_p(w)| < 0.15$ & $\le 0.135529$ (50/50 PASS) \\
 Module 1A (Watson) & $1.61\,\frac{\Gamma(1+u/2)}{\Gamma(1+2u)}\,12^{-3/2} < 0.041$ & $\le 0.040159$ (50/50 PASS) \\
-Module 1B (Quartic) & $\min_{[1.75,3.75]}(e^{-c_2 w^2 - c_4 w^4} - \gamma_p) > 0$ & $\ge +9.43 \times 10^{-4}$ (50/50 PASS) \\
+Module 1B (Quartic, $w \le 1.75$) & $w^6$-factored $e^{-c_2 w^2 - c_4 w^4} \ge \gamma_p(w)$ & certified $> 0$ (50/50 PASS) \\
+Module 1B (Quartic, $w \ge 1.75$) & $\min_{[1.75,3.75]}(e^{-c_2 w^2 - c_4 w^4} - \gamma_p) > 0$ & $\ge +9.43 \times 10^{-4}$ (50/50 PASS) \\
 Module 2 (Slope) & $-Q_u((6\ln 2) u) > 0$ ($u^3$-factored on $[0,0.01]$) & $\ge +7.62 \times 10^{-5}$ (50/50 PASS) \\
 Module 2 (Tangent) & $\max_{[0.09,0.40]}(g_p(t) - \alpha_*(t-t_*)) < 0$ & $\le -8.79 \times 10^{-8}$ (50/50 PASS) \\
 Module 3 ($n \le 6$) & $\max_{[0,0.40]}(g_p(t) + \frac{565}{10000}(t-\frac{1}{6})) < 0$ & $\le -8.48 \times 10^{-7}$ (10/10 PASS) \\
@@ -711,6 +712,12 @@ To ensure that Theorems~\ref{thm:resilience} and~\ref{thm:dimfree} are completel
 Every real quantity is enclosed by a pair of integers $(a, b) \in \mathbb{Z}^2$ representing the exact rational interval $[a/\mathrm{FP},\, b/\mathrm{FP}]$ with $\mathrm{FP} := 10^{12}$. All arithmetic operations (\texttt{add\_iv}, \texttt{mul\_iv}, \texttt{div\_iv}, \texttt{sqrt\_iv}, \texttt{exp\_iv}, \texttt{log\_iv}, \texttt{gamma\_1\_plus\_iv}) use strictly integer floor/ceiling rounding so that every computed interval is a sound outer enclosure of the exact real value. An AST verifier (\texttt{src/verify\_zero\_float.py}) enforces zero \texttt{float}/\texttt{complex} literals, zero binary \texttt{/} and \texttt{**} operators, and zero floating-point library imports across all core verification modules.
 
 For any $u$-interval $U = [u_{\mathrm{lo}}, u_{\mathrm{hi}}] \subset [0, 1/20]$, we precompute exact outer enclosures of the series ratios $R_k(U) = \Gamma(1 + 2(k+1)U)/\Gamma(1 + 2U)$ for $0 \le k \le k_{\max}$ ($k_{\max} = 18$ on $[0, 3.75]$, $k_{\max} = 28$ on $[0, 12]$). Evaluating $\gamma_p(w)$ and $\psi_p(x) := \gamma_p(\sqrt{x})$ via the alternating power series~\eqref{eq:gammap-def} with ratio recurrence $b_k = b_{k-1}\cdot\frac{x/4}{k(k+1)}$ avoids fixed-point underflow and uses exact alternating remainder bounds once term magnitudes decrease ($k \ge 12$ on $w \le 3.75$; $k \ge 22$ on $w \le 12$).
+
+To certify the quartic sub-Gaussian domination $\gamma_p(w) \le e^{-c_2 w^2 - c_4 w^4}$ across the \emph{entire} first-lobe domain $[0, 3.75]$ for all $u \in [0, 1/20]$ without $0/0$ loss near $w = 0$, Module~1B splits $[0, 3.75]$ into $[0, 1.75]$ and $[1.75, 3.75]$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item On $w \in [0, 1.75]$ (\texttt{m1\_q01\_ok}, 50/50 PASS): expanding $e^{-c_2 w^2 - c_4 w^4}$ and $\gamma_p(w)$ around $w = 0$, the $w^0$, $w^2$, and $w^4$ terms cancel identically by definition of $c_2 = R_1/8$ and $c_4 = (3R_1^2 - 2R_2)/384$. Using the exact alternating lower bound $e^{-y} \ge 1 - y + \frac{y^2}{2} - \frac{y^3}{6}$ for $y = c_2 w^2 + c_4 w^4 \ge 0$ and the alternating upper bound $\gamma_p(w) \le 1 - c_2 w^2 + \frac{R_2}{192} w^4 - \frac{R_3}{9216} w^6 + \frac{R_4}{737280} w^8$, factoring out $w^6$ reduces the inequality on $[0, 1.75]$ to a strictly positive polynomial in $w^2$ (with leading constant $\frac{R_3}{9216} - \frac{c_2^3}{6} + c_2 c_4 > 0$, equal to $\frac{1}{9216} > 0$ at $u = 0$, verified in Lean \texttt{thm\_L1\_quartic\_w6\_coeff}) certified directly in exact~$\Q$ over $[0, 1.75]$ across all $50$ slabs, together with $\gamma_p'(w) < 0$ and $\phi_p'(w) < 0$.
+  \item On $w \in [1.75, 3.75]$ (\texttt{m1\_q138\_ok}, 50/50 PASS): direct interval verification on $200$ uniform cells of width $1/100$ certifies $e^{-c_2 w^2 - c_4 w^4} - \gamma_p(w) \ge +9.43 \times 10^{-4} > 0$, $\gamma_p(w) \ge 0.017 > 0$, $\gamma_p'(w) < 0$, and $\phi_p'(w) < 0$.
+\end{itemize}
 
 \subsection{Handling Non-Smooth Integrands \texorpdfstring{$|\gamma_p|^r$}{|gamma\_p|\string^r} Without Differentiating Across Zeros}
 Because $|\gamma_p(w)|^r$ is non-smooth at the zeros of $\gamma_p$, our certifier \emph{never} applies smooth quadrature rules across zeros. Every integral over $[0, \infty)$ is split strictly into three disjoint regimes:

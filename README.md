@@ -1,7 +1,7 @@
 # Exact-Slope Quantitative Resolution of Complex Polydisc Slicing Resilience in $\ell_p^n(\mathbb{C})$
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
-**Preprint:** `ARR-2026-D3NKRVNGPFJD32HQ` (`https://airr.science`)  
+**Preprint:** `ARR-2026-6N2DSEDWGY9VVV5D` (`https://airr.science`)  
 **License:** MIT
 
 ## Main Results
